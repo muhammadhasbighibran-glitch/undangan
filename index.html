@@ -35,7 +35,23 @@
     padding-bottom: 0;
   }
 
-  /* --- 2B. KANVAS SLIDE 1 (SAMPUL + EFEK TRANSISI ZOOM OUT SAAT DIBUKA) --- */
+  /* Lapisan Kedip Hitam saat Transisi Slide 1 -> Slide 2 */
+  .kedip-hitam-transisi {
+    position: fixed;
+    inset: 0;
+    background: #050101;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease-in-out;
+  }
+
+  .kedip-hitam-transisi.aktif-kedip {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* --- 2B. KANVAS SLIDE 1 (SAMPUL) --- */
   .kanvas-sampul {
     position: relative;
     width: 100%;
@@ -51,19 +67,6 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    transform-origin: center center;
-    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.95s ease;
-    will-change: transform, opacity;
-  }
-
-  /* Efek Zoom Out saat tombol Buka Undangan diklik */
-  .kanvas-sampul.zoom-out-keluar {
-    transform: scale(0.82);
-    opacity: 0;
-    filter: blur(4px);
-    pointer-events: none;
   }
 
   .bingkai-bg1-s1 {
@@ -86,7 +89,7 @@
     display: block;
   }
 
-  /* --- 2B-2. KANVAS SLIDE 2 (LANGSUNG TAMPIL bg2.jpg + BURUNG & DAUN + bingkai.jpg) --- */
+  /* --- 2B-2. KANVAS SLIDE 2 (LANGSUNG TAMPIL bg2.jpg + BURUNG & DAUN + bingkai.jpg + TULISAN) --- */
   .kanvas-opening {
     position: relative;
     width: 100%;
@@ -111,18 +114,10 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transform: scale(1.06);
     opacity: 1;
-    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
   }
 
-  /* Efek zoom out halus pada latar Slide 2 saat undangan dibuka */
-  .kanvas-opening.masuk-zoom-out .lapisan-bg2-s2 {
-    transform: scale(1.02);
-  }
-
-  /* Daun Pohon Rindang Bergerak di Sisi Kiri & Kanan bg2.jpg (Langsung Muncul) */
+  /* Daun Pohon Rindang Bergerak di Sisi Kiri & Kanan bg2.jpg */
   .daun-s2 {
     position: absolute;
     width: 165px;
@@ -182,7 +177,7 @@
     100% { transform: translate(560px, -6px) scale(0.9); opacity: 0; }
   }
 
-  /* bingkai.jpg & Tulisan Emas Langsung Muncul (Dengan Efek Zoom Out Halus saat Masuk) */
+  /* bingkai.jpg & Tulisan Emas Langsung Muncul */
   .kartu-bingkai-s2 {
     position: relative;
     z-index: 3;
@@ -200,16 +195,6 @@
     padding: 76px 34px;
     opacity: 1;
     transform: scale(1);
-    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
-  }
-
-  .kanvas-opening.masuk-zoom-out .kartu-bingkai-s2 {
-    animation: kartuZoomOutMasuk 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  @keyframes kartuZoomOutMasuk {
-    0%   { transform: scale(1.16); opacity: 0.35; }
-    100% { transform: scale(1);    opacity: 1; }
   }
 
   .teks-atas-bingkai-s2 {
@@ -218,6 +203,7 @@
     color: #f6d89c;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     margin-bottom: 6px;
+    opacity: 1;
   }
 
   .nama-bingkai-s2 {
@@ -228,6 +214,7 @@
     color: #f6d89c;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     margin-bottom: 10px;
+    opacity: 1;
   }
 
   .tanggal-bingkai-s2 {
@@ -237,6 +224,7 @@
     letter-spacing: 4px;
     color: #f6d89c;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    opacity: 1;
   }
 
   /* --- 2C. KANVAS SLIDE 3 (QUOTE + BACKGROUND MERAH SIGER & NUWO SESAT) --- */
@@ -803,8 +791,11 @@
 </head>
 <body class="belum-dibuka">
 
+<!-- Lapisan Kedip Hitam saat Transisi Buka Undangan -->
+<div id="kedip-hitam" class="kedip-hitam-transisi"></div>
+
 <!-- =========================================================================
-     SLIDE 1: SAMPUL PEMBUKA (ZOOM OUT SAAT KLIK BUKA UNDANGAN)
+     SLIDE 1: SAMPUL PEMBUKA
      ========================================================================= -->
 <section id="slide-1" class="kanvas-sampul">
   <div class="konten">
@@ -825,7 +816,7 @@
 <div id="pemisah-1" class="pemisah-section"></div>
 
 <!-- =========================================================================
-     SLIDE 2: OPENING (TANPA MP4 -> LANGSUNG bg2.jpg, BURUNG, DAUN & TULISAN)
+     SLIDE 2: OPENING (TANPA MP4 -> LANGSUNG bg2.jpg, BURUNG, DAUN, BINGKAI & TULISAN)
      ========================================================================= -->
 <section id="slide-2" class="kanvas-opening">
   <!-- Lapisan Latar bg2.jpg -->
@@ -1216,7 +1207,7 @@
 </nav>
 
 <!-- =========================================================================
-     JAVASCRIPT: KONFIGURASI, NAMA TAMU, TRANSISI ZOOM OUT & AUTO-SCROLL
+     JAVASCRIPT: KONFIGURASI, NAMA TAMU, TRANSISI KEDIP HITAM & AUTO-SCROLL
      ========================================================================= -->
 <script>
   // 0. Pembaca Konfigurasi Otomatis (localStorage -> config.json)
@@ -1374,7 +1365,7 @@
     document.getElementById('input-nama').value = namaTamu;
   }
 
-  // 2. Musik, Transisi Zoom Out Slide 1 -> Slide 2 & Auto-Scroll
+  // 2. Musik, Transisi Kedip Hitam Slide 1 -> Slide 2 & Auto-Scroll
   const audio = document.getElementById('musik-latar');
   let musikAktif = false;
   let autoScrollInterval = null;
@@ -1403,6 +1394,7 @@
     const slide1 = document.getElementById('slide-1');
     const slide2 = document.getElementById('slide-2');
     const pemisah1 = document.getElementById('pemisah-1');
+    const kedipHitam = document.getElementById('kedip-hitam');
 
     // Putar musik latar
     audio.play().then(() => {
@@ -1410,25 +1402,20 @@
       document.getElementById('btn-musik').textContent = '🔊';
     }).catch(() => {});
 
-    // 1. Jalankan efek zoom out pada Slide 1
-    slide1.classList.add('zoom-out-keluar');
+    // 1. Kedip hitam menyala cepat
+    if (kedipHitam) kedipHitam.classList.add('aktif-kedip');
 
-    // 2. Buka kunci scroll halaman & aktifkan animasi masuk zoom-out di Slide 2
-    document.body.classList.remove('belum-dibuka');
-    slide2.classList.add('masuk-zoom-out');
-
-    // 3. Geser ke Slide 2 seiring animasi zoom-out berjalan
+    // 2. Saat layar sudah hitam pekat (~240ms), pindah ke Slide 2 lalu lepas kedip hitam
     setTimeout(() => {
-      slide2.scrollIntoView({ behavior: 'smooth' });
-    }, 280);
-
-    // 4. Sembunyikan Slide 1 setelah transisi selesai agar Slide 2 bersih & auto-scroll mulai
-    setTimeout(() => {
-      slide1.style.display = 'none';
+      document.body.classList.remove('belum-dibuka');
+      if (slide1) slide1.style.display = 'none';
       if (pemisah1) pemisah1.style.display = 'none';
       window.scrollTo({ top: 0, behavior: 'instant' });
+      if (slide2) slide2.scrollIntoView({ behavior: 'instant' });
+
+      if (kedipHitam) kedipHitam.classList.remove('aktif-kedip');
       mulaiAutoScroll();
-    }, 1000);
+    }, 240);
   }
 
   function toggleMusik() {
