@@ -1193,7 +1193,7 @@
      AUDIO MUSIK LATAR, TOMBOL KONTROL MELAYANG & NAVIGASI BAWAH
      ========================================================================= -->
 <audio id="musik-latar" loop>
-  <source src="lagu.mp3" type="audio/mpeg">
+  <source src="musik.mp3" type="audio/mpeg">
 </audio>
 
 <div class="kontrol-melayang">
@@ -1213,9 +1213,162 @@
 </nav>
 
 <!-- =========================================================================
-     JAVASCRIPT: NAMA TAMU, AUTO-SCROLL (PAUSE SAAT DI-SCROLL MANUAL), SCROLL REVEAL
+     JAVASCRIPT: KONFIGURASI, NAMA TAMU, AUTO-SCROLL & SCROLL REVEAL
      ========================================================================= -->
 <script>
+  // 0. Pembaca Konfigurasi Otomatis (localStorage -> config.json)
+  let targetAcara = new Date("January 3, 2027 08:00:00").getTime();
+
+  function terapkanKonfigurasi(cfg) {
+    if (!cfg) return;
+    if (cfg.judulHalaman) document.title = cfg.judulHalaman;
+    if (cfg.tanggalCountdown) {
+      const parsed = new Date(cfg.tanggalCountdown).getTime();
+      if (!isNaN(parsed)) targetAcara = parsed;
+    }
+
+    const audioEl = document.getElementById('musik-latar');
+    if (audioEl && cfg.musik) {
+      const srcEl = audioEl.querySelector('source');
+      if (srcEl) srcEl.src = cfg.musik;
+      audioEl.load();
+    }
+
+    const vidEl = document.getElementById('video-opening-s2');
+    if (vidEl && cfg.videoSlide2) {
+      const vSrc = vidEl.querySelector('source');
+      if (vSrc) vSrc.src = cfg.videoSlide2;
+      vidEl.load();
+    }
+
+    const mapsBtn = document.querySelector('#slide-5 a.tombol-emas');
+    if (mapsBtn && cfg.linkMaps) mapsBtn.href = cfg.linkMaps;
+
+    const ytFrame = document.querySelector('#slide-6 .video-box iframe');
+    if (ytFrame && cfg.youtubeEmbedUrl) ytFrame.src = cfg.youtubeEmbedUrl;
+
+    if (cfg.foto) {
+      const f = cfg.foto;
+      const s1Img = document.querySelector('.bingkai-bg1-s1 img');
+      if (s1Img && f.fotoSlide1) s1Img.src = f.fotoSlide1;
+
+      const bg2Layer = document.querySelector('.lapisan-bg2-s2');
+      if (bg2Layer && f.bgSlide2) bg2Layer.style.backgroundImage = `url('${f.bgSlide2}')`;
+
+      const bingkaiS2 = document.querySelector('.kartu-bingkai-s2');
+      if (bingkaiS2 && f.bingkaiSlide2) bingkaiS2.style.backgroundImage = `url('${f.bingkaiSlide2}')`;
+
+      const quoteImg = document.querySelector('.bingkai-quote img');
+      if (quoteImg && f.fotoQuote) quoteImg.src = f.fotoQuote;
+
+      const bg4 = document.querySelector('.kanvas-mempelai');
+      if (bg4 && f.bgMempelai) bg4.style.backgroundImage = `url('${f.bgMempelai}')`;
+
+      const priaImg = document.getElementById('foto-pria-s4');
+      if (priaImg && f.fotoPria) priaImg.src = f.fotoPria;
+
+      const wanitaImg = document.getElementById('foto-wanita-s4');
+      if (wanitaImg && f.fotoWanita) wanitaImg.src = f.fotoWanita;
+
+      const penutup = document.querySelector('.kanvas-penutup');
+      if (penutup && f.fotoPenutup) penutup.style.backgroundImage = `url('${f.fotoPenutup}')`;
+
+      if (Array.isArray(f.galeri) && f.galeri.length) {
+        const imgs = document.querySelectorAll('.grid-galeri-8 .item-galeri img');
+        imgs.forEach((img, idx) => {
+          if (f.galeri[idx]) img.src = f.galeri[idx];
+        });
+      }
+    }
+
+    if (cfg.teks) {
+      const t = cfg.teks;
+      const setTxt = (sel, val) => {
+        const el = document.querySelector(sel);
+        if (el && typeof val === 'string') el.innerText = val;
+      };
+      setTxt('#slide-1 .judul-besar', t.namaPasangan);
+      setTxt('.teks-atas-bingkai-s2', t.teksAtasBingkaiS2);
+      setTxt('.nama-bingkai-s2', t.namaBingkaiS2);
+      setTxt('.tanggal-bingkai-s2', t.tanggalBingkaiS2);
+      setTxt('#slide-3 .judul-section', t.judulQuote);
+      setTxt('.teks-ayat', t.isiQuote);
+      setTxt('.surat-ayat', t.sumberQuote);
+      setTxt('.penjelasan-married', t.penjelasanMempelai);
+
+      const blokPria = document.querySelectorAll('.panel-oval-s4 .blok-mempelai')[0];
+      if (blokPria) {
+        const np = blokPria.querySelector('.nama-panggilan');
+        const nl = blokPria.querySelector('.nama-lengkap');
+        const os = blokPria.querySelector('.ortu-solo');
+        if (np && t.panggilanPria) np.innerText = t.panggilanPria;
+        if (nl && t.lengkapPria) nl.innerText = t.lengkapPria;
+        if (os && t.ortuPria) os.innerText = t.ortuPria;
+      }
+
+      const blokWanita = document.querySelectorAll('.panel-oval-s4 .blok-mempelai')[1];
+      if (blokWanita) {
+        const np = blokWanita.querySelector('.nama-panggilan');
+        const nl = blokWanita.querySelector('.nama-lengkap');
+        const os = blokWanita.querySelector('.ortu-solo');
+        if (np && t.panggilanWanita) np.innerText = t.panggilanWanita;
+        if (nl && t.lengkapWanita) nl.innerText = t.lengkapWanita;
+        if (os && t.ortuWanita) os.innerText = t.ortuWanita;
+      }
+
+      const kartuAcara = document.querySelectorAll('#slide-5 .kartu-acara');
+      if (kartuAcara[0]) {
+        const d = kartuAcara[0].querySelector('.detail-acara');
+        if (d && t.detailAkad) d.innerText = t.detailAkad;
+      }
+      if (kartuAcara[1]) {
+        const d = kartuAcara[1].querySelector('.detail-acara');
+        if (d && t.detailResepsi) d.innerText = t.detailResepsi;
+      }
+
+      const kartuStory = document.querySelectorAll('#slide-7 .kartu-story');
+      [[0,'story1Judul','story1Isi'],[1,'story2Judul','story2Isi'],[2,'story3Judul','story3Isi']].forEach(([i,kJ,kI]) => {
+        if (kartuStory[i]) {
+          const j = kartuStory[i].querySelector('.tahun-story');
+          const isi = kartuStory[i].querySelector('.isi-story');
+          if (j && t[kJ]) j.innerText = t[kJ];
+          if (isi && t[kI]) isi.innerText = t[kI];
+        }
+      });
+
+      const kartuRek = document.querySelectorAll('#slide-8 .kartu-rekening');
+      if (kartuRek[0]) {
+        if (t.rekening1Bank) kartuRek[0].querySelector('.nama-bank').innerText = t.rekening1Bank;
+        if (t.rekening1Nomor) {
+          kartuRek[0].querySelector('.nomor-rek').innerText = t.rekening1Nomor;
+          kartuRek[0].querySelector('button').setAttribute('onclick', `salinRek('${t.rekening1Nomor}')`);
+        }
+        if (t.rekening1Nama) kartuRek[0].querySelector('.atas-nama').innerText = t.rekening1Nama;
+      }
+      if (kartuRek[1]) {
+        if (t.rekening2Bank) kartuRek[1].querySelector('.nama-bank').innerText = t.rekening2Bank;
+        if (t.rekening2Nomor) {
+          kartuRek[1].querySelector('.nomor-rek').innerText = t.rekening2Nomor;
+          kartuRek[1].querySelector('button').setAttribute('onclick', `salinRek('${t.rekening2Nomor}')`);
+        }
+        if (t.rekening2Nama) kartuRek[1].querySelector('.atas-nama').innerText = t.rekening2Nama;
+      }
+
+      setTxt('.teks-penutup', t.teksPenutup);
+      setTxt('.keluarga-penutup', t.keluargaPenutup);
+    }
+  }
+
+  const lokalCfg = localStorage.getItem('hasbi_septi_undangan_config_v1');
+  if (lokalCfg) {
+    try { terapkanKonfigurasi(JSON.parse(lokalCfg)); } catch (e) {}
+  } else {
+    fetch('config.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d) terapkanKonfigurasi(d); })
+      .catch(() => {});
+  }
+
   // 1. Nama Tamu dari URL (?to=NamaTamu)
   const namaTamu = new URLSearchParams(window.location.search).get('to');
   if (namaTamu) {
@@ -1223,7 +1376,7 @@
     document.getElementById('input-nama').value = namaTamu;
   }
 
-  // 2. Musik & Auto-Scroll (Dipercepat sedikit & pause otomatis saat di-scroll manual)
+  // 2. Musik & Auto-Scroll (Pause otomatis saat di-scroll manual)
   const audio = document.getElementById('musik-latar');
   let musikAktif = false;
   let autoScrollInterval = null;
@@ -1381,7 +1534,6 @@
   if (slide4El) observerSlide4.observe(slide4El);
 
   // 6. Countdown Acara
-  const targetAcara = new Date("January 3, 2027 08:00:00").getTime();
   setInterval(() => {
     const selisih = targetAcara - new Date().getTime();
     if (selisih > 0) {
@@ -1431,161 +1583,6 @@
     document.getElementById('daftar-ucapan').prepend(item);
     document.getElementById('input-pesan').value = '';
   }
-
-  <script>
-  // --- PEMBACA KONFIGURASI OTOMATIS (localStorage -> config.json) ---
-  let targetAcara = new Date("January 3, 2027 08:00:00").getTime();
-
-  function terapkanKonfigurasi(cfg) {
-    if (!cfg) return;
-    if (cfg.judulHalaman) document.title = cfg.judulHalaman;
-    if (cfg.tanggalCountdown) {
-      const parsed = new Date(cfg.tanggalCountdown).getTime();
-      if (!isNaN(parsed)) targetAcara = parsed;
-    }
-
-    const audioEl = document.getElementById('musik-latar');
-    if (audioEl && cfg.musik) {
-      const srcEl = audioEl.querySelector('source');
-      if (srcEl) srcEl.src = cfg.musik;
-      audioEl.load();
-    }
-
-    const vidEl = document.getElementById('video-opening-s2');
-    if (vidEl && cfg.videoSlide2) {
-      const vSrc = vidEl.querySelector('source');
-      if (vSrc) vSrc.src = cfg.videoSlide2;
-      vidEl.load();
-    }
-
-    const mapsBtn = document.querySelector('#slide-5 a.tombol-emas');
-    if (mapsBtn && cfg.linkMaps) mapsBtn.href = cfg.linkMaps;
-
-    const ytFrame = document.querySelector('#slide-6 .video-box iframe');
-    if (ytFrame && cfg.youtubeEmbedUrl) ytFrame.src = cfg.youtubeEmbedUrl;
-
-    if (cfg.foto) {
-      const f = cfg.foto;
-      const s1Img = document.querySelector('.bingkai-bg1-s1 img');
-      if (s1Img && f.fotoSlide1) s1Img.src = f.fotoSlide1;
-
-      const bg2Layer = document.querySelector('.lapisan-bg2-s2');
-      if (bg2Layer && f.bgSlide2) bg2Layer.style.backgroundImage = `url('${f.bgSlide2}')`;
-
-      const bingkaiS2 = document.querySelector('.kartu-bingkai-s2');
-      if (bingkaiS2 && f.bingkaiSlide2) bingkaiS2.style.backgroundImage = `url('${f.bingkaiSlide2}')`;
-
-      const quoteImg = document.querySelector('.bingkai-quote img');
-      if (quoteImg && f.fotoQuote) quoteImg.src = f.fotoQuote;
-
-      const bg4 = document.querySelector('.kanvas-mempelai');
-      if (bg4 && f.bgMempelai) bg4.style.backgroundImage = `url('${f.bgMempelai}')`;
-
-      const priaImg = document.getElementById('foto-pria-s4');
-      if (priaImg && f.fotoPria) priaImg.src = f.fotoPria;
-
-      const wanitaImg = document.getElementById('foto-wanita-s4');
-      if (wanitaImg && f.fotoWanita) wanitaImg.src = f.fotoWanita;
-
-      const penutup = document.querySelector('.kanvas-penutup');
-      if (penutup && f.fotoPenutup) penutup.style.backgroundImage = `url('${f.fotoPenutup}')`;
-
-      if (Array.isArray(f.galeri) && f.galeri.length) {
-        const imgs = document.querySelectorAll('.grid-galeri-8 .item-galeri img');
-        imgs.forEach((img, idx) => {
-          if (f.galeri[idx]) img.src = f.galeri[idx];
-        });
-      }
-    }
-
-    if (cfg.teks) {
-      const t = cfg.teks;
-      const setTxt = (sel, val) => {
-        const el = document.querySelector(sel);
-        if (el && typeof val === 'string') el.innerText = val;
-      };
-      setTxt('#slide-1 .judul-besar', t.namaPasangan);
-      setTxt('.teks-atas-bingkai-s2', t.teksAtasBingkaiS2);
-      setTxt('.nama-bingkai-s2', t.namaBingkaiS2);
-      setTxt('.tanggal-bingkai-s2', t.tanggalBingkaiS2);
-      setTxt('#slide-3 .judul-section', t.judulQuote);
-      setTxt('.teks-ayat', t.isiQuote);
-      setTxt('.surat-ayat', t.sumberQuote);
-      setTxt('.penjelasan-married', t.penjelasanMempelai);
-
-      const blokPria = document.querySelectorAll('.panel-oval-s4 .blok-mempelai')[0];
-      if (blokPria) {
-        const np = blokPria.querySelector('.nama-panggilan');
-        const nl = blokPria.querySelector('.nama-lengkap');
-        const os = blokPria.querySelector('.ortu-solo');
-        if (np && t.panggilanPria) np.innerText = t.panggilanPria;
-        if (nl && t.lengkapPria) nl.innerText = t.lengkapPria;
-        if (os && t.ortuPria) os.innerText = t.ortuPria;
-      }
-
-      const blokWanita = document.querySelectorAll('.panel-oval-s4 .blok-mempelai')[1];
-      if (blokWanita) {
-        const np = blokWanita.querySelector('.nama-panggilan');
-        const nl = blokWanita.querySelector('.nama-lengkap');
-        const os = blokWanita.querySelector('.ortu-solo');
-        if (np && t.panggilanWanita) np.innerText = t.panggilanWanita;
-        if (nl && t.lengkapWanita) nl.innerText = t.lengkapWanita;
-        if (os && t.ortuWanita) os.innerText = t.ortuWanita;
-      }
-
-      const kartuAcara = document.querySelectorAll('#slide-5 .kartu-acara');
-      if (kartuAcara[0]) {
-        const d = kartuAcara[0].querySelector('.detail-acara');
-        if (d && t.detailAkad) d.innerText = t.detailAkad;
-      }
-      if (kartuAcara[1]) {
-        const d = kartuAcara[1].querySelector('.detail-acara');
-        if (d && t.detailResepsi) d.innerText = t.detailResepsi;
-      }
-
-      const kartuStory = document.querySelectorAll('#slide-7 .kartu-story');
-      [[0,'story1Judul','story1Isi'],[1,'story2Judul','story2Isi'],[2,'story3Judul','story3Isi']].forEach(([i,kJ,kI]) => {
-        if (kartuStory[i]) {
-          const j = kartuStory[i].querySelector('.tahun-story');
-          const isi = kartuStory[i].querySelector('.isi-story');
-          if (j && t[kJ]) j.innerText = t[kJ];
-          if (isi && t[kI]) isi.innerText = t[kI];
-        }
-      });
-
-      const kartuRek = document.querySelectorAll('#slide-8 .kartu-rekening');
-      if (kartuRek[0]) {
-        if (t.rekening1Bank) kartuRek[0].querySelector('.nama-bank').innerText = t.rekening1Bank;
-        if (t.rekening1Nomor) {
-          kartuRek[0].querySelector('.nomor-rek').innerText = t.rekening1Nomor;
-          kartuRek[0].querySelector('button').setAttribute('onclick', `salinRek('${t.rekening1Nomor}')`);
-        }
-        if (t.rekening1Nama) kartuRek[0].querySelector('.atas-nama').innerText = t.rekening1Nama;
-      }
-      if (kartuRek[1]) {
-        if (t.rekening2Bank) kartuRek[1].querySelector('.nama-bank').innerText = t.rekening2Bank;
-        if (t.rekening2Nomor) {
-          kartuRek[1].querySelector('.nomor-rek').innerText = t.rekening2Nomor;
-          kartuRek[1].querySelector('button').setAttribute('onclick', `salinRek('${t.rekening2Nomor}')`);
-        }
-        if (t.rekening2Nama) kartuRek[1].querySelector('.atas-nama').innerText = t.rekening2Nama;
-      }
-
-      setTxt('.teks-penutup', t.teksPenutup);
-      setTxt('.keluarga-penutup', t.keluargaPenutup);
-    }
-  }
-
-  const lokalCfg = localStorage.getItem('hasbi_septi_undangan_config_v1');
-  if (lokalCfg) {
-    try { terapkanKonfigurasi(JSON.parse(lokalCfg)); } catch (e) {}
-  } else {
-    fetch('config.json', { cache: 'no-store' })
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d) terapkanKonfigurasi(d); })
-      .catch(() => {});
-  }
-
 </script>
 
 </body>
