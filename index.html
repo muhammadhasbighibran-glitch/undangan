@@ -28,13 +28,6 @@
     overflow-x: hidden;
   }
 
-  /* Kunci scroll sebelum tombol Buka Undangan diklik */
-  body.belum-dibuka {
-    overflow: hidden;
-    height: 100vh;
-    padding-bottom: 0;
-  }
-
   /* Lapisan Kedip Hitam saat Transisi Slide 1 -> Slide 2 */
   .kedip-hitam-transisi {
     position: fixed;
@@ -98,11 +91,15 @@
     background: #2b0404;
     overflow: hidden;
     text-align: center;
-    display: flex;
+    display: none; /* Baru tampil saat tombol Buka Undangan diklik */
     flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 48px 20px;
+  }
+
+  .kanvas-opening.tampil-s2 {
+    display: flex;
   }
 
   /* Lapisan Latar bg2.jpg Langsung Aktif */
@@ -780,12 +777,7 @@
   /* Sembunyikan kontrol melayang & nav bawah saat sampul belum dibuka */
   body.belum-dibuka .kontrol-melayang,
   body.belum-dibuka .nav-bawah {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .kontrol-melayang,
-  .nav-bawah {
-    transition: opacity 0.6s ease;
+    display: none;
   }
 </style>
 </head>
@@ -795,7 +787,7 @@
 <div id="kedip-hitam" class="kedip-hitam-transisi"></div>
 
 <!-- =========================================================================
-     SLIDE 1: SAMPUL PEMBUKA
+     SLIDE 1: SAMPUL PEMBUKA (TAMPIL PERTAMA KALI SAAT LINK DIBUKA)
      ========================================================================= -->
 <section id="slide-1" class="kanvas-sampul">
   <div class="konten">
@@ -1210,6 +1202,9 @@
      JAVASCRIPT: KONFIGURASI, NAMA TAMU, TRANSISI KEDIP HITAM & AUTO-SCROLL
      ========================================================================= -->
 <script>
+  // Pastikan posisi awal selalu di atas (Slide 1) saat halaman dimuat
+  window.scrollTo(0, 0);
+
   // 0. Pembaca Konfigurasi Otomatis (localStorage -> config.json)
   let targetAcara = new Date("January 3, 2027 08:00:00").getTime();
 
@@ -1405,13 +1400,13 @@
     // 1. Kedip hitam menyala cepat
     if (kedipHitam) kedipHitam.classList.add('aktif-kedip');
 
-    // 2. Saat layar sudah hitam pekat (~240ms), pindah ke Slide 2 lalu lepas kedip hitam
+    // 2. Saat layar hitam pekat (~240ms), sembunyikan Slide 1 dan tampilkan Slide 2 di posisi paling atas
     setTimeout(() => {
-      document.body.classList.remove('belum-dibuka');
       if (slide1) slide1.style.display = 'none';
       if (pemisah1) pemisah1.style.display = 'none';
+      if (slide2) slide2.classList.add('tampil-s2');
+      document.body.classList.remove('belum-dibuka');
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (slide2) slide2.scrollIntoView({ behavior: 'instant' });
 
       if (kedipHitam) kedipHitam.classList.remove('aktif-kedip');
       mulaiAutoScroll();
@@ -1509,43 +1504,3 @@
   // 7. Animasi Muncul Satu Per Satu & Hilang Saat Keluar Slide 6 (Our Gallery)
   const observerSlide6 = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      const elemenS6 = entry.target.querySelectorAll('.muncul-s6');
-      if (entry.isIntersecting) {
-        elemenS6.forEach(el => {
-          el.classList.remove('aktif-s6');
-          void el.offsetWidth;
-          el.classList.add('aktif-s6');
-        });
-      } else {
-        elemenS6.forEach(el => el.classList.remove('aktif-s6'));
-      }
-    });
-  }, { threshold: 0.12 });
-
-  const slide6El = document.getElementById('slide-6');
-  if (slide6El) observerSlide6.observe(slide6El);
-
-  // 8. Salin Rekening & Kirim Ucapan
-  function salinRek(nomor) {
-    navigator.clipboard.writeText(nomor);
-    alert("Nomor rekening " + nomor + " disalin.");
-  }
-
-  function kirimUcapan() {
-    const nama  = document.getElementById('input-nama').value.trim();
-    const hadir = document.getElementById('input-hadir').value;
-    const pesan = document.getElementById('input-pesan').value.trim();
-    if (!nama || !pesan) {
-      alert("Lengkapi nama dan ucapan terlebih dahulu.");
-      return;
-    }
-    const item = document.createElement('div');
-    item.className = 'item-ucapan';
-    item.innerHTML = `<span class="pengirim-ucapan">${nama}</span><span class="status-hadir">${hadir}</span><p class="teks-ucapan">${pesan}</p>`;
-    document.getElementById('daftar-ucapan').prepend(item);
-    document.getElementById('input-pesan').value = '';
-  }
-</script>
-
-</body>
-</html>
