@@ -25,9 +25,17 @@
     font-family: 'Playfair Display', serif;
     color: #fce8d5;
     padding-bottom: 62px;
+    overflow-x: hidden;
   }
 
-  /* --- 2B. KANVAS SLIDE 1 (FOTO bg1.jpg FULL BINGKAI OVAL DI ATAS -> TULISAN DI BAWAH) --- */
+  /* Kunci scroll sebelum tombol Buka Undangan diklik */
+  body.belum-dibuka {
+    overflow: hidden;
+    height: 100vh;
+    padding-bottom: 0;
+  }
+
+  /* --- 2B. KANVAS SLIDE 1 (SAMPUL + EFEK TRANSISI ZOOM OUT SAAT DIBUKA) --- */
   .kanvas-sampul {
     position: relative;
     width: 100%;
@@ -43,6 +51,19 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    transform-origin: center center;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.95s ease;
+    will-change: transform, opacity;
+  }
+
+  /* Efek Zoom Out saat tombol Buka Undangan diklik */
+  .kanvas-sampul.zoom-out-keluar {
+    transform: scale(0.82);
+    opacity: 0;
+    filter: blur(4px);
+    pointer-events: none;
   }
 
   .bingkai-bg1-s1 {
@@ -65,7 +86,7 @@
     display: block;
   }
 
-  /* --- 2B-2. KANVAS SLIDE 2 (VIDEO 10 DETIK -> CROSSFADE SANGAT HALUS KE bg2.jpg + BURUNG & DAUN -> bingkai.jpg) --- */
+  /* --- 2B-2. KANVAS SLIDE 2 (LANGSUNG TAMPIL bg2.jpg + BURUNG & DAUN + bingkai.jpg) --- */
   .kanvas-opening {
     position: relative;
     width: 100%;
@@ -81,29 +102,7 @@
     padding: 48px 20px;
   }
 
-  /* Lapisan 1: Video Pembuka (Memudar Sangat Halus Selama 3.6 Detik Setelah Durasi 10 Detik) */
-  .bungkus-video-s2 {
-    position: absolute;
-    inset: 0;
-    z-index: 6;
-    opacity: 1;
-    transition: opacity 3.6s cubic-bezier(0.37, 0, 0.63, 1);
-    will-change: opacity;
-  }
-
-  .kanvas-opening.selesai-video-s2 .bungkus-video-s2 {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .video-opening-s2 {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Lapisan 2: Gambar bg2.jpg Sudah Siap Mulus di Bawah Video */
+  /* Lapisan Latar bg2.jpg Langsung Aktif */
   .lapisan-bg2-s2 {
     position: absolute;
     inset: 0;
@@ -112,29 +111,26 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transform: scale(1.03);
+    transform: scale(1.06);
     opacity: 1;
-    transition: transform 6s ease-out;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
   }
 
-  .kanvas-opening.selesai-video-s2 .lapisan-bg2-s2 {
-    transform: scale(1.05);
+  /* Efek zoom out halus pada latar Slide 2 saat undangan dibuka */
+  .kanvas-opening.masuk-zoom-out .lapisan-bg2-s2 {
+    transform: scale(1.02);
   }
 
-  /* Daun Pohon Rindang Bergerak di Sisi Kiri & Kanan bg2.jpg */
+  /* Daun Pohon Rindang Bergerak di Sisi Kiri & Kanan bg2.jpg (Langsung Muncul) */
   .daun-s2 {
     position: absolute;
     width: 165px;
     height: 195px;
     z-index: 4;
     pointer-events: none;
-    opacity: 0;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
-    transition: opacity 2.6s ease-in-out 1.1s;
-  }
-  .kanvas-opening.selesai-video-s2 .daun-s2 {
     opacity: 1;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
   }
   .daun-s2-kiri {
     top: 12%;
@@ -186,7 +182,7 @@
     100% { transform: translate(560px, -6px) scale(0.9); opacity: 0; }
   }
 
-  /* Lapisan 3: bingkai.jpg Muncul Perlahan dengan Tulisan Emas di Tengah */
+  /* bingkai.jpg & Tulisan Emas Langsung Muncul (Dengan Efek Zoom Out Halus saat Masuk) */
   .kartu-bingkai-s2 {
     position: relative;
     z-index: 3;
@@ -202,15 +198,18 @@
     align-items: center;
     justify-content: center;
     padding: 76px 34px;
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-    transition: opacity 2.2s ease-in-out, transform 2.2s ease-out;
+    opacity: 1;
+    transform: scale(1);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
   }
 
-  .kanvas-opening.selesai-video-s2 .kartu-bingkai-s2 {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition-delay: 1.4s;
+  .kanvas-opening.masuk-zoom-out .kartu-bingkai-s2 {
+    animation: kartuZoomOutMasuk 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes kartuZoomOutMasuk {
+    0%   { transform: scale(1.16); opacity: 0.35; }
+    100% { transform: scale(1);    opacity: 1; }
   }
 
   .teks-atas-bingkai-s2 {
@@ -789,12 +788,23 @@
     display: flex; flex-direction: column; align-items: center; gap: 2px;
   }
   .nav-bawah a span.ikon { font-size: 14px; }
+
+  /* Sembunyikan kontrol melayang & nav bawah saat sampul belum dibuka */
+  body.belum-dibuka .kontrol-melayang,
+  body.belum-dibuka .nav-bawah {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .kontrol-melayang,
+  .nav-bawah {
+    transition: opacity 0.6s ease;
+  }
 </style>
 </head>
-<body>
+<body class="belum-dibuka">
 
 <!-- =========================================================================
-     SLIDE 1: SAMPUL PEMBUKA (FOTO OVAL FULL BINGKAI DI ATAS -> TULISAN DI BAWAH)
+     SLIDE 1: SAMPUL PEMBUKA (ZOOM OUT SAAT KLIK BUKA UNDANGAN)
      ========================================================================= -->
 <section id="slide-1" class="kanvas-sampul">
   <div class="konten">
@@ -812,16 +822,16 @@
   </div>
 </section>
 
-<div class="pemisah-section"></div>
+<div id="pemisah-1" class="pemisah-section"></div>
 
 <!-- =========================================================================
-     SLIDE 2: OPENING (VIDEO 10 DETIK -> CROSSFADE HALUS KE bg2.jpg + BURUNG & DAUN -> bingkai.jpg)
+     SLIDE 2: OPENING (TANPA MP4 -> LANGSUNG bg2.jpg, BURUNG, DAUN & TULISAN)
      ========================================================================= -->
 <section id="slide-2" class="kanvas-opening">
-  <!-- Lapisan 2: Gambar bg2.jpg Sudah Siap Mulus di Bawah Video -->
+  <!-- Lapisan Latar bg2.jpg -->
   <div class="lapisan-bg2-s2"></div>
 
-  <!-- bingkai.jpg Muncul Perlahan dengan Tulisan Emas di Tengah -->
+  <!-- bingkai.jpg & Tulisan Emas Langsung Muncul -->
   <div class="kartu-bingkai-s2">
     <p class="teks-atas-bingkai-s2">The Wedding of</p>
     <p class="nama-bingkai-s2">Hasbi &amp; Septi</p>
@@ -855,13 +865,6 @@
   <svg class="burung-s2 b2-8"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
   <svg class="burung-s2 b2-9"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
   <svg class="burung-s2 b2-10" viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
-
-  <!-- Video Pembuka (Durasi Diperlambat ~10 Detik & Memudar Sangat Halus) -->
-  <div class="bungkus-video-s2">
-    <video id="video-opening-s2" class="video-opening-s2" muted playsinline preload="auto">
-      <source src="vidio.mp4" type="video/mp4">
-    </video>
-  </div>
 </section>
 
 <div class="pemisah-section"></div>
@@ -1091,7 +1094,7 @@
     <!-- Video YouTube Muncul Setelah Foto ke-8 -->
     <div class="video-box muncul-s6" style="--s6-delay: 2.30s;">
       <iframe
-        src="https://www.youtube.com/embed/watch?v=-LkXOuHuivE"
+        src="https://www.youtube.com/embed/-LkXOuHuivE"
         title="Video YouTube Hasbi & Septi"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -1202,7 +1205,7 @@
 </div>
 
 <nav class="nav-bawah">
-  <a href="#slide-1"><span class="ikon">🏠</span>Awal</a>
+  <a href="#slide-2"><span class="ikon">🏠</span>Awal</a>
   <a href="#slide-3"><span class="ikon">💌</span>Quote</a>
   <a href="#slide-4"><span class="ikon">💑</span>Mempelai</a>
   <a href="#slide-5"><span class="ikon">📅</span>Acara</a>
@@ -1213,7 +1216,7 @@
 </nav>
 
 <!-- =========================================================================
-     JAVASCRIPT: KONFIGURASI, NAMA TAMU, AUTO-SCROLL & SCROLL REVEAL
+     JAVASCRIPT: KONFIGURASI, NAMA TAMU, TRANSISI ZOOM OUT & AUTO-SCROLL
      ========================================================================= -->
 <script>
   // 0. Pembaca Konfigurasi Otomatis (localStorage -> config.json)
@@ -1234,18 +1237,13 @@
       audioEl.load();
     }
 
-    const vidEl = document.getElementById('video-opening-s2');
-    if (vidEl && cfg.videoSlide2) {
-      const vSrc = vidEl.querySelector('source');
-      if (vSrc) vSrc.src = cfg.videoSlide2;
-      vidEl.load();
-    }
-
     const mapsBtn = document.querySelector('#slide-5 a.tombol-emas');
     if (mapsBtn && cfg.linkMaps) mapsBtn.href = cfg.linkMaps;
 
     const ytFrame = document.querySelector('#slide-6 .video-box iframe');
-    if (ytFrame && cfg.youtubeEmbedUrl) ytFrame.src = cfg.youtubeEmbedUrl;
+    if (ytFrame && cfg.youtubeEmbedUrl) {
+      ytFrame.src = cfg.youtubeEmbedUrl.replace('watch?v=', '');
+    }
 
     if (cfg.foto) {
       const f = cfg.foto;
@@ -1376,7 +1374,7 @@
     document.getElementById('input-nama').value = namaTamu;
   }
 
-  // 2. Musik & Auto-Scroll (Pause otomatis saat di-scroll manual)
+  // 2. Musik, Transisi Zoom Out Slide 1 -> Slide 2 & Auto-Scroll
   const audio = document.getElementById('musik-latar');
   let musikAktif = false;
   let autoScrollInterval = null;
@@ -1402,12 +1400,35 @@
   }
 
   function bukaUndangan() {
+    const slide1 = document.getElementById('slide-1');
+    const slide2 = document.getElementById('slide-2');
+    const pemisah1 = document.getElementById('pemisah-1');
+
+    // Putar musik latar
     audio.play().then(() => {
       musikAktif = true;
       document.getElementById('btn-musik').textContent = '🔊';
     }).catch(() => {});
-    document.getElementById('slide-2').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(mulaiAutoScroll, 1300);
+
+    // 1. Jalankan efek zoom out pada Slide 1
+    slide1.classList.add('zoom-out-keluar');
+
+    // 2. Buka kunci scroll halaman & aktifkan animasi masuk zoom-out di Slide 2
+    document.body.classList.remove('belum-dibuka');
+    slide2.classList.add('masuk-zoom-out');
+
+    // 3. Geser ke Slide 2 seiring animasi zoom-out berjalan
+    setTimeout(() => {
+      slide2.scrollIntoView({ behavior: 'smooth' });
+    }, 280);
+
+    // 4. Sembunyikan Slide 1 setelah transisi selesai agar Slide 2 bersih & auto-scroll mulai
+    setTimeout(() => {
+      slide1.style.display = 'none';
+      if (pemisah1) pemisah1.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      mulaiAutoScroll();
+    }, 1000);
   }
 
   function toggleMusik() {
@@ -1437,52 +1458,6 @@
   document.querySelectorAll('.nav-bawah a').forEach(link => {
     link.addEventListener('click', () => hentikanAutoScroll());
   });
-
-  // 2B. Video ~10 Detik -> Crossfade Sangat Halus ke bg2.jpg + Burung & Daun -> bingkai.jpg
-  const slide2El = document.getElementById('slide-2');
-  const videoS2El = document.getElementById('video-opening-s2');
-  let timerCadanganS2 = null;
-
-  function aturKecepatanVideo10Detik() {
-    if (!videoS2El) return;
-    if (videoS2El.duration && isFinite(videoS2El.duration) && videoS2El.duration > 0) {
-      const rate = videoS2El.duration / 10;
-      videoS2El.playbackRate = Math.max(0.25, Math.min(2, rate));
-    } else {
-      videoS2El.playbackRate = 0.65;
-    }
-  }
-
-  function picuAkhirVideoS2() {
-    if (slide2El) {
-      slide2El.classList.add('selesai-video-s2');
-    }
-  }
-
-  if (videoS2El) {
-    videoS2El.addEventListener('loadedmetadata', aturKecepatanVideo10Detik);
-    videoS2El.addEventListener('ended', picuAkhirVideoS2);
-  }
-
-  const observerSlide2 = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        slide2El.classList.remove('selesai-video-s2');
-        clearTimeout(timerCadanganS2);
-        if (videoS2El) {
-          videoS2El.currentTime = 0;
-          aturKecepatanVideo10Detik();
-          videoS2El.play().catch(() => {});
-        }
-        timerCadanganS2 = setTimeout(picuAkhirVideoS2, 10000);
-      } else {
-        clearTimeout(timerCadanganS2);
-        if (videoS2El) videoS2El.pause();
-      }
-    });
-  }, { threshold: 0.25 });
-
-  if (slide2El) observerSlide2.observe(slide2El);
 
   // 3. Animasi Muncul Perlahan Slide Umum
   const observer = new IntersectionObserver((entries) => {
