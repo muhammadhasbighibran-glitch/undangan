@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan Hasbi & Septi</title>
+
+<!-- =========================================================================
+     BAGIAN 1: FONT GOOGLE (GREAT VIBES & PLAYFAIR DISPLAY)
+     ========================================================================= -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- =========================================================================
+     BAGIAN 2: PENGATURAN GAYA, UKURAN KANVAS & ANIMASI SCROLL (CSS)
+     ========================================================================= -->
+<style>
+  /* --- 2A. DASAR HALAMAN --- */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #1a0303;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    color: #fce8d5;
+    padding-bottom: 62px;
+  }
+
+  /* --- 2B. KANVAS SLIDE 1 (FOTO bg1.jpg FULL BINGKAI OVAL DI ATAS -> TULISAN DI BAWAH) --- */
+  .kanvas-sampul {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background-image: url('bg-merah.jpeg'), url('bg-merah.jpg.jpeg'), url('bg-merah.jpg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 185px 22px 95px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .bingkai-bg1-s1 {
+    position: relative;
+    width: 165px;
+    height: 188px;
+    margin: 0 auto 14px auto;
+    border-radius: 50%;
+    border: 3px solid #d4af37;
+    box-shadow: 0 0 0 2.5px #8a1c1c, 0 8px 20px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    background: #4a0909;
+  }
+
+  .bingkai-bg1-s1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* --- 2B-2. KANVAS SLIDE 2 (VIDEO KECEPATAN ASLI -> TRANSISI CEPAT KE bg2.jpg + BURUNG & DAUN -> bingkai.jpg) --- */
+  .kanvas-opening {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: #2b0404;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 20px;
+  }
+
+  /* Lapisan 1: Video Pembuka (Memudar Cepat 0.8 Detik Setelah Selesai) */
+  .bungkus-video-s2 {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 0.8s ease-out;
+    will-change: opacity;
+  }
+
+  .kanvas-opening.selesai-video-s2 .bungkus-video-s2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .video-opening-s2 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Lapisan 2: Gambar bg2.jpg Sudah Siap di Bawah Video */
+  .lapisan-bg2-s2 {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image: url('bg2.jpg'), url('bg2.jpeg'), url('bg2.jpg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.03);
+    opacity: 1;
+    transition: transform 3s ease-out;
+    will-change: transform;
+  }
+
+  .kanvas-opening.selesai-video-s2 .lapisan-bg2-s2 {
+    transform: scale(1.05);
+  }
+
+  /* Daun Pohon Rindang Bergerak di Sisi Kiri & Kanan (Muncul Bersamaan Saat Masuk Slide 2) */
+  .daun-s2 {
+    position: absolute;
+    width: 165px;
+    height: 195px;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
+    transition: opacity 0.7s ease-out 0.15s;
+  }
+  .kanvas-opening.aktif-s2 .daun-s2 {
+    opacity: 1;
+  }
+  .daun-s2-kiri {
+    top: 12%;
+    left: -18px;
+    transform-origin: left center;
+    animation: ayunDaunS2Kiri 4.8s ease-in-out infinite alternate;
+  }
+  .daun-s2-kanan {
+    top: 20%;
+    right: -18px;
+    transform-origin: right center;
+    animation: ayunDaunS2Kanan 5.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes ayunDaunS2Kiri {
+    0%   { transform: rotate(-6deg) scale(0.99); }
+    100% { transform: rotate(7deg) scale(1.03); }
+  }
+  @keyframes ayunDaunS2Kanan {
+    0%   { transform: scaleX(-1) rotate(-6deg) scale(0.99); }
+    100% { transform: scaleX(-1) rotate(7deg) scale(1.03); }
+  }
+
+  /* 10 Burung Kecil Terbang Terus di Atas Video & bg2.jpg */
+  .burung-s2 {
+    position: absolute;
+    left: -65px;
+    z-index: 7;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+    animation: terbangS2 linear infinite;
+  }
+  .b2-1  { top: 8%;  width: 30px; animation-duration: 10.5s; animation-delay: -0.5s; }
+  .b2-2  { top: 10%; width: 22px; animation-duration: 12s;   animation-delay: -2.0s; }
+  .b2-3  { top: 12%; width: 28px; animation-duration: 11.5s; animation-delay: -3.5s; }
+  .b2-4  { top: 14%; width: 20px; animation-duration: 13s;   animation-delay: -1.5s; }
+  .b2-5  { top: 16%; width: 26px; animation-duration: 11s;   animation-delay: -4.8s; }
+  .b2-6  { top: 18%; width: 21px; animation-duration: 13.5s; animation-delay: -2.8s; }
+  .b2-7  { top: 20%; width: 29px; animation-duration: 12.2s; animation-delay: -6.0s; }
+  .b2-8  { top: 22%; width: 23px; animation-duration: 12.8s; animation-delay: -1.8s; }
+  .b2-9  { top: 24%; width: 25px; animation-duration: 14s;   animation-delay: -5.2s; }
+  .b2-10 { top: 26%; width: 19px; animation-duration: 14.5s; animation-delay: -3.9s; }
+
+  @keyframes terbangS2 {
+    0%   { transform: translate(0, 0) scale(0.9); opacity: 0; }
+    10%  { opacity: 0.96; }
+    50%  { transform: translate(260px, -16px) scale(1.03); }
+    90%  { opacity: 0.96; }
+    100% { transform: translate(560px, -6px) scale(0.9); opacity: 0; }
+  }
+
+  /* Lapisan 3: bingkai.jpg & Tulisan Emas Langsung Muncul di Atas Video Saat Masuk Slide 2 */
+  .kartu-bingkai-s2 {
+    position: relative;
+    z-index: 8;
+    width: 100%;
+    max-width: 390px;
+    min-height: 540px;
+    background-image: url('bingkai.jpg'), url('bingkai.jpeg'), url('bingkai.jpg.jpeg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 86px 40px;
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    transition: opacity 0.7s ease-out 0.1s, transform 0.7s ease-out 0.1s;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .kanvas-opening.aktif-s2 .kartu-bingkai-s2 {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .teks-atas-bingkai-s2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    line-height: 1.1;
+    color: #f6d89c;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    margin-bottom: 8px;
+  }
+
+  .nama-bingkai-s2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: #f6d89c;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    margin-bottom: 12px;
+  }
+
+  .tanggal-bingkai-s2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #f6d89c;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  }
+
+  /* --- 2C. KANVAS SLIDE 3 (QUOTE + BACKGROUND MERAH SIGER & NUWO SESAT) --- */
+  .kanvas-quote {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background-image: url('bg-merah.jpeg'), url('bg-merah.jpg.jpeg'), url('bg-merah.jpg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 155px 24px 185px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .kanvas-quote::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(45, 0, 0, 0.36) 0%, rgba(45, 0, 0, 0.10) 78%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* --- 10 BURUNG KECIL TERBANG TERUS DI SLIDE 3 --- */
+  .burung-s3 {
+    position: absolute;
+    left: -70px;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
+    animation: terbangS3 linear infinite;
+  }
+  .b3-1  { top: 15%; width: 34px; animation-duration: 10s;   animation-delay: -1s; }
+  .b3-2  { top: 18%; width: 26px; animation-duration: 11.5s; animation-delay: -2.5s; }
+  .b3-3  { top: 21%; width: 32px; animation-duration: 12s;   animation-delay: -4s; }
+  .b3-4  { top: 24%; width: 24px; animation-duration: 13s;   animation-delay: -1.8s; }
+  .b3-5  { top: 28%; width: 30px; animation-duration: 11s;   animation-delay: -5.5s; }
+  .b3-6  { top: 32%; width: 25px; animation-duration: 14s;   animation-delay: -3.2s; }
+  .b3-7  { top: 36%; width: 33px; animation-duration: 11.8s; animation-delay: -6.5s; }
+  .b3-8  { top: 40%; width: 27px; animation-duration: 12.8s; animation-delay: -2.2s; }
+  .b3-9  { top: 45%; width: 29px; animation-duration: 13.5s; animation-delay: -7s; }
+  .b3-10 { top: 50%; width: 24px; animation-duration: 14.5s; animation-delay: -4.5s; }
+
+  @keyframes terbangS3 {
+    0%   { transform: translate(0, 0) scale(0.9); opacity: 0; }
+    8%   { opacity: 0.96; }
+    50%  { transform: translate(260px, -22px) scale(1.05); }
+    92%  { opacity: 0.96; }
+    100% { transform: translate(560px, -8px) scale(0.9); opacity: 0; }
+  }
+
+  /* --- DAUN POHON BERGERAK TERUS DI KIRI & KANAN SLIDE 3 --- */
+  .daun-pohon-s3 {
+    position: absolute;
+    width: 155px;
+    height: 165px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+  }
+  .daun-pohon-kiri {
+    top: 20%;
+    left: -18px;
+    transform-origin: left center;
+    animation: ayunDaunKiri 4.2s ease-in-out infinite alternate;
+  }
+  .daun-pohon-kanan {
+    top: 26%;
+    right: -18px;
+    transform-origin: right center;
+    animation: ayunDaunKanan 4.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes ayunDaunKiri {
+    0%   { transform: rotate(-8deg) scale(1); }
+    50%  { transform: rotate(2deg) scale(1.04); }
+    100% { transform: rotate(9deg) scale(0.99); }
+  }
+  @keyframes ayunDaunKanan {
+    0%   { transform: scaleX(-1) rotate(-8deg) scale(1); }
+    50%  { transform: scaleX(-1) rotate(2deg) scale(1.04); }
+    100% { transform: scaleX(-1) rotate(9deg) scale(0.99); }
+  }
+
+  /* --- FOTO & TULISAN SLIDE 3 MUNCUL PERLAHAN SAAT MASUK SLIDE 3 --- */
+  .muncul-s3 {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--s3-delay, 0s);
+  }
+  .muncul-s3.aktif-s3 {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- KANVAS SLIDE 4 (SATU SLIDE RAPI, PADAT, TANPA SPACE KOSONG BAWAH) --- */
+  .kanvas-mempelai {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: auto;
+    background-image: url('bg8.jpg'), url('bg8.jpeg'), url('bg8.jpg.jpeg'), url('bg-merah2.jpg');
+    background-size: 100% 100%;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 135px 18px 42px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .kanvas-mempelai::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(45, 0, 0, 0.25) 0%, rgba(45, 0, 0, 0.45) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Panel Kubah Oval Krim-Emas Transparan */
+  .panel-oval-s4 {
+    position: relative;
+    z-index: 3;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 243, 214, 0.88) 0%,
+      rgba(246, 224, 178, 0.82) 68%,
+      rgba(212, 175, 55, 0.48) 100%
+    );
+    border: 2px solid rgba(246, 216, 156, 0.92);
+    border-radius: 205px 205px 26px 26px;
+    padding: 42px 14px 28px 14px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(212, 175, 55, 0.45);
+    color: #3d0606;
+  }
+
+  .panel-oval-s4 .judul-section {
+    color: #6b1111;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+    margin-top: 4px;
+    margin-bottom: 6px;
+    font-size: 36px;
+  }
+
+  .panel-oval-s4 .penjelasan-married {
+    color: #3d0606;
+    font-size: 11.5px;
+    line-height: 1.48;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .panel-oval-s4 .blok-mempelai {
+    margin-bottom: 8px;
+  }
+
+  /* Bungkus Foto + Bunga Modern Kiri & Kanan */
+  .wadah-foto-s4 {
+    position: relative;
+    width: 196px;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-oval-s4 .bingkai-solo {
+    position: relative;
+    z-index: 3;
+    width: 152px;
+    height: auto;
+    min-height: 0;
+    margin: 0 auto;
+    border-radius: 22px;
+    border: 3px solid #b88920;
+    box-shadow: 0 6px 16px rgba(61, 6, 6, 0.35);
+    overflow: hidden;
+    background: #5a0b0b;
+  }
+
+  .panel-oval-s4 .bingkai-solo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
+  }
+
+  /* Bunga Modern Bergerak di Samping Kiri & Kanan Foto */
+  .bunga-modern-s4 {
+    position: absolute;
+    top: 50%;
+    width: 66px;
+    height: 110px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    transition-delay: var(--s4-delay, 0s);
+  }
+
+  .bunga-modern-kiri {
+    left: -24px;
+    transform: translateY(-50%) translateX(-10px) rotate(-6deg);
+  }
+
+  .bunga-modern-kanan {
+    right: -24px;
+    transform: translateY(-50%) translateX(10px) scaleX(-1) rotate(-6deg);
+  }
+
+  .bunga-modern-s4.aktif-s4.bunga-modern-kiri {
+    opacity: 1;
+    animation: goyangBungaKiri 3.8s ease-in-out var(--s4-delay, 0s) infinite alternate;
+  }
+
+  .bunga-modern-s4.aktif-s4.bunga-modern-kanan {
+    opacity: 1;
+    animation: goyangBungaKanan 4.1s ease-in-out var(--s4-delay, 0s) infinite alternate;
+  }
+
+  @keyframes goyangBungaKiri {
+    0%   { transform: translateY(-50%) rotate(-7deg) scale(0.98); }
+    100% { transform: translateY(-50%) rotate(5deg) scale(1.03); }
+  }
+
+  @keyframes goyangBungaKanan {
+    0%   { transform: translateY(-50%) scaleX(-1) rotate(-7deg) scale(0.98); }
+    100% { transform: translateY(-50%) scaleX(-1) rotate(5deg) scale(1.03); }
+  }
+
+  /* Muncul Perlahan Berurutan (Foto -> Tulisan -> Foto -> Tulisan) */
+  .muncul-s4 {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--s4-delay, 0s);
+  }
+  .muncul-s4.aktif-s4 {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- 2E. KANVAS SLIDE 5 (JADWAL ACARA, LOKASI & DENAH) --- */
+  .kanvas-acara {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background-image: url('bg-merah5.jpg'), url('bg-merah5.jpeg'), url('bg-merah5.jpg.jpeg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 75px 24px 90px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* --- 2F. KANVAS SLIDE 6 (GALERI 8 FOTO 2 KOLOM + 1 VIDEO YOUTUBE) --- */
+  .kanvas-galeri {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 1560px;
+    background-image: url('bg-merah5.jpg'), url('bg-merah5.jpeg'), url('bg-merah5.jpg.jpeg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 75px 18px 95px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .grid-galeri-8 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .item-galeri {
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+    overflow: hidden;
+    background: rgba(58, 8, 8, 0.75);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  .item-galeri img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .video-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    border: 2.5px solid #d4af37;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
+    background: #000;
+  }
+
+  .video-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* --- ANIMASI MUNCUL PERLAHAN SATU PER SATU & BERULANG KHUSUS SLIDE 6 --- */
+  .muncul-s6 {
+    opacity: 0;
+    transform: translateY(22px) scale(0.95);
+    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--s6-delay, 0s);
+  }
+
+  .muncul-s6.aktif-s6 {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* --- 2G. KANVAS SLIDE 7 (LOVE STORY) & SLIDE 8 (GIFT & WISHES) --- */
+  .kanvas-story,
+  .kanvas-gift {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background-image: url('bg-merah5.jpg'), url('bg-merah5.jpeg'), url('bg-merah5.jpg.jpeg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 75px 24px 90px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* --- 2H. KANVAS SLIDE 9 (PENUTUP - penutup.jpg + FILTER GRADIENT DARI BAWAH) --- */
+  .kanvas-penutup {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background-image: url('penutup.jpg'), url('penutup.jpeg'), url('penutup.jpg.jpeg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 120px 26px 85px 26px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .filter-bawah-penutup {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(92, 12, 18, 0.84) 0%,
+      rgba(92, 12, 18, 0.72) 48%,
+      rgba(92, 12, 18, 0.22) 75%,
+      rgba(92, 12, 18, 0.0) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .kanvas-sampul::before,
+  .kanvas-mempelai::before,
+  .kanvas-acara::before,
+  .kanvas-galeri::before,
+  .kanvas-story::before,
+  .kanvas-gift::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(55, 0, 0, 0.42) 0%, rgba(55, 0, 0, 0.12) 78%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .konten { position: relative; z-index: 3; width: 100%; }
+
+  /* --- 2I. PEMISAH ANTAR-SLIDE DIRAPATKAN (3px) --- */
+  .pemisah-section {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 3px;
+    background: linear-gradient(90deg, #5a0b0b 0%, #d4af37 50%, #5a0b0b 100%);
+    z-index: 10;
+  }
+
+  /* --- 2J. EFEK MUNCUL PERLAHAN SLIDE LAIN (.muncul-scroll -> .terlihat) --- */
+  .muncul-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    transition-delay: var(--delay, 0s);
+  }
+  .muncul-scroll.terlihat {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- 2K. KOMPONEN TEKS & TOMBOL --- */
+  .subjudul-sampul { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #f6d89c; margin-bottom: 6px; }
+  .judul-besar { font-family: 'Great Vibes', cursive; font-size: 46px; line-height: 1.15; color: #f6d89c; text-shadow: 0 3px 8px rgba(0,0,0,0.75); margin-bottom: 10px; }
+  .judul-section { font-family: 'Great Vibes', cursive; font-size: 38px; line-height: 1.15; color: #f6d89c; text-shadow: 0 2px 6px rgba(0,0,0,0.7); margin-bottom: 10px; }
+  .kotak-tamu {
+    background: rgba(58, 8, 8, 0.74);
+    border: 1.5px solid #d4af37;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin: 0 auto 16px auto;
+    max-width: 280px;
+  }
+  .label-tamu { font-size: 11px; color: #fce8d5; margin-bottom: 4px; }
+  .nama-tamu { font-size: 16px; font-weight: 600; color: #f6d89c; }
+  .tombol-emas {
+    display: inline-block;
+    background: linear-gradient(135deg, #d4af37, #f6d89c, #c59b27);
+    color: #3d0606;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+  }
+
+  /* --- 2L. BINGKAI FOTO QUOTE FULL BINGKAI + BUNGA SAMPING --- */
+  .bungkus-foto-quote { position: relative; width: 150px; height: 200px; margin: 0 auto 16px auto; }
+  .bingkai-quote {
+    position: relative; z-index: 2; width: 150px; height: 200px;
+    border-radius: 22px; border: 3px solid #d4af37;
+    box-shadow: 0 0 0 2.5px #8a1c1c, 0 8px 18px rgba(0,0,0,0.65);
+    overflow: hidden; background: #4a0909;
+  }
+  .bingkai-quote img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .bunga-samping-kiri, .bunga-samping-kanan {
+    position: absolute; top: 50%; width: 95px; height: 120px; z-index: 1; pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+  }
+  .bunga-samping-kiri { left: -58px; transform: translateY(-50%) rotate(-8deg); }
+  .bunga-samping-kanan { right: -58px; transform: translateY(-50%) scaleX(-1) rotate(-8deg); }
+  .teks-ayat { font-size: 11.5px; font-style: italic; line-height: 1.55; color: #fff3e6; padding: 0 6px; margin-bottom: 8px; }
+  .surat-ayat { font-size: 11.5px; font-weight: 600; letter-spacing: 0.8px; color: #f6d89c; }
+
+  /* --- 2M. BINGKAI PROFIL MEMPELAI --- */
+  .penjelasan-married { font-size: 12px; line-height: 1.55; color: #fff3e6; max-width: 380px; margin: 0 auto 24px auto; }
+  .blok-mempelai { margin-bottom: 22px; }
+  .bingkai-solo {
+    width: 165px;
+    min-height: 205px;
+    margin: 0 auto 10px auto;
+    border-radius: 26px;
+    border: 3.5px solid #d4af37;
+    box-shadow: 0 0 0 2.5px #8a1c1c, 0 8px 20px rgba(0,0,0,0.65);
+    overflow: hidden;
+    background: rgba(58, 8, 8, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bingkai-solo img { width: 100%; height: auto; display: block; }
+  .nama-panggilan { font-family: 'Great Vibes', cursive; font-size: 34px; color: #f6d89c; text-shadow: 0 2px 6px rgba(0,0,0,0.65); }
+  .nama-lengkap { font-size: 13.5px; font-weight: 600; letter-spacing: 1px; color: #ffffff; margin-bottom: 4px; }
+  .ortu-solo { font-size: 11.8px; line-height: 1.45; color: #fce8d5; }
+  .simbol-dan { font-family: 'Great Vibes', cursive; font-size: 36px; color: #f6d89c; margin: 6px 0 14px 0; }
+
+  /* --- 2N. ACARA (1 KOLOM + DENAH.JPG), LOVE STORY, GIFT & PENUTUP --- */
+  .grid-countdown { display: flex; justify-content: center; gap: 10px; margin: 14px 0 20px 0; }
+  .kotak-waktu { background: rgba(58, 8, 8, 0.82); border: 1.5px solid #d4af37; border-radius: 12px; width: 66px; padding: 8px 4px; }
+  .angka-waktu { font-size: 20px; font-weight: 600; color: #f6d89c; }
+  .label-waktu { font-size: 10px; color: #fce8d5; }
+  .kartu-acara { background: rgba(58, 8, 8, 0.78); border: 1.5px solid #d4af37; border-radius: 18px; padding: 18px 16px; margin-bottom: 18px; }
+  .judul-acara { font-family: 'Great Vibes', cursive; font-size: 30px; color: #f6d89c; margin-bottom: 4px; }
+  .detail-acara { font-size: 12px; line-height: 1.5; color: #fff3e6; margin-bottom: 6px; }
+  .pemisah-acara-dalam {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+    margin: 14px auto;
+    width: 85%;
+  }
+  .kotak-denah-s5 {
+    margin: 18px auto 0 auto;
+    width: 100%;
+    max-width: 340px;
+    border-radius: 16px;
+    border: 2px solid #d4af37;
+    overflow: hidden;
+    background: rgba(58, 8, 8, 0.78);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  }
+  .kotak-denah-s5 img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .kartu-story { background: rgba(58, 8, 8, 0.82); border: 1.5px solid #d4af37; border-radius: 14px; padding: 14px; margin-bottom: 12px; text-align: left; }
+  .tahun-story { font-size: 13px; font-weight: 600; color: #f6d89c; margin-bottom: 4px; }
+  .isi-story { font-size: 11.8px; line-height: 1.5; color: #fff3e6; }
+
+  .kartu-rekening { background: linear-gradient(135deg, rgba(84, 14, 14, 0.92), rgba(45, 5, 5, 0.94)); border: 1.5px solid #d4af37; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .nama-bank { font-size: 14px; font-weight: 600; color: #f6d89c; letter-spacing: 1px; }
+  .nomor-rek { font-size: 17px; font-weight: 600; color: #ffffff; margin: 4px 0; }
+  .atas-nama { font-size: 11.5px; color: #fce8d5; margin-bottom: 8px; }
+  .form-ucapan { background: rgba(58, 8, 8, 0.82); border: 1.5px solid #d4af37; border-radius: 16px; padding: 14px; margin-top: 14px; text-align: left; }
+  .input-undangan, .select-undangan, .textarea-undangan {
+    width: 100%; padding: 9px 11px; margin-bottom: 8px; border-radius: 10px;
+    border: 1px solid #d4af37; background: #fff9f2; color: #3d0606;
+    font-family: 'Playfair Display', serif; font-size: 12px;
+  }
+  .daftar-ucapan { max-height: 150px; overflow-y: auto; margin-top: 10px; }
+  .item-ucapan { background: rgba(255, 243, 230, 0.12); border-left: 3px solid #d4af37; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; }
+  .pengirim-ucapan { font-size: 12px; font-weight: 600; color: #f6d89c; }
+  .status-hadir { font-size: 10px; background: #d4af37; color: #3d0606; padding: 1px 6px; border-radius: 8px; margin-left: 5px; }
+  .teks-ucapan { font-size: 11.5px; color: #fff3e6; margin-top: 3px; }
+
+  .teks-penutup { font-size: 12.2px; line-height: 1.6; color: #fff3e6; margin-bottom: 14px; }
+  .keluarga-penutup { font-size: 12px; line-height: 1.5; color: #fce8d5; margin-top: 12px; }
+
+  /* --- 2O. KONTROL MELAYANG & NAVIGASI BAWAH --- */
+  .kontrol-melayang { position: fixed; right: 14px; bottom: 72px; display: flex; flex-direction: column; gap: 8px; z-index: 100; }
+  .btn-bulat {
+    width: 40px; height: 40px; border-radius: 50%; background: #5a0b0b; border: 2px solid #d4af37;
+    color: #f6d89c; font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+  }
+  .nav-bawah {
+    position: fixed; bottom: 0; width: 100%; max-width: 480px; height: 60px; background: #ffffff;
+    border-top: 2px solid #d4af37; display: flex; justify-content: space-around; align-items: center;
+    z-index: 99; box-shadow: 0 -4px 12px rgba(0,0,0,0.35);
+  }
+  .nav-bawah a {
+    text-decoration: none; color: #7a1c1c; font-size: 8.8px; font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .nav-bawah a span.ikon { font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- =========================================================================
+     SLIDE 1: SAMPUL PEMBUKA (FOTO OVAL FULL BINGKAI DI ATAS -> TULISAN DI BAWAH)
+     ========================================================================= -->
+<section id="slide-1" class="kanvas-sampul">
+  <div class="konten">
+    <div class="bingkai-bg1-s1 muncul-scroll terlihat">
+      <img src="bg1.jpg" onerror="this.onerror=null; this.src='bg1.jpeg';" alt="Hasbi & Septi">
+    </div>
+
+    <p class="subjudul-sampul muncul-scroll terlihat">The Wedding Of</p>
+    <h1 class="judul-besar muncul-scroll terlihat">Hasbi &amp; Septi</h1>
+    <div class="kotak-tamu muncul-scroll terlihat">
+      <p class="label-tamu">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+      <p id="nama-tamu-undangan" class="nama-tamu">Tamu Undangan</p>
+    </div>
+    <button class="tombol-emas muncul-scroll terlihat" onclick="bukaUndangan()">💌 Buka Undangan</button>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 2: OPENING (VIDEO KECEPATAN ASLI -> TRANSISI CEPAT KE bg2.jpg + BURUNG & DAUN -> bingkai.jpg)
+     ========================================================================= -->
+<section id="slide-2" class="kanvas-opening">
+  <!-- Lapisan 2: Gambar bg2.jpg Sudah Siap Mulus di Bawah Video -->
+  <div class="lapisan-bg2-s2"></div>
+
+  <!-- bingkai.jpg Muncul Bersamaan dengan Tulisan Emas Besar di Tengah -->
+  <div class="kartu-bingkai-s2">
+    <p class="teks-atas-bingkai-s2">The Wedding of</p>
+    <p class="nama-bingkai-s2">Hasbi &amp; Septi</p>
+    <p class="tanggal-bingkai-s2">03 . 01 . 2027</p>
+  </div>
+
+  <!-- Daun Pohon Rindang Bergerak di Sisi Kiri & Kanan -->
+  <svg class="daun-s2 daun-s2-kiri" viewBox="0 0 150 190">
+    <path d="M10,75 Q65,12 140,28 Q82,78 10,75 Z" fill="#4f6d29" opacity="0.95"/>
+    <path d="M8,105 Q75,52 145,78 Q82,115 8,105 Z" fill="#6b8e38" opacity="0.92"/>
+    <path d="M12,135 Q68,102 132,132 Q72,152 12,135 Z" fill="#89a848" opacity="0.88"/>
+    <line x1="12" y1="77" x2="128" y2="38" stroke="#b3cf6e" stroke-width="2" opacity="0.8"/>
+    <line x1="10" y1="107" x2="132" y2="83" stroke="#c6de85" stroke-width="2" opacity="0.8"/>
+  </svg>
+  <svg class="daun-s2 daun-s2-kanan" viewBox="0 0 150 190">
+    <path d="M10,75 Q65,12 140,28 Q82,78 10,75 Z" fill="#4f6d29" opacity="0.95"/>
+    <path d="M8,105 Q75,52 145,78 Q82,115 8,105 Z" fill="#6b8e38" opacity="0.92"/>
+    <path d="M12,135 Q68,102 132,132 Q72,152 12,135 Z" fill="#89a848" opacity="0.88"/>
+    <line x1="12" y1="77" x2="128" y2="38" stroke="#b3cf6e" stroke-width="2" opacity="0.8"/>
+    <line x1="10" y1="107" x2="132" y2="83" stroke="#c6de85" stroke-width="2" opacity="0.8"/>
+  </svg>
+
+  <!-- 10 Burung Kecil Terbang Terus di Bagian Atas -->
+  <svg class="burung-s2 b2-1"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-2"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-3"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-4"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-5"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-6"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-7"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-8"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-9"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s2 b2-10" viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+
+  <!-- Video Pembuka (Kecepatan Normal Asli) -->
+  <div class="bungkus-video-s2">
+    <video id="video-opening-s2" class="video-opening-s2" muted playsinline preload="auto">
+      <source src="vidio.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 3: QUOTE / AYAT SUCI (10 BURUNG, DAUN POHON & MUNCUL PERLAHAN)
+     ========================================================================= -->
+<section id="slide-3" class="kanvas-quote">
+  <!-- Daun Pohon Bergerak Terus (Kiri & Kanan) -->
+  <svg class="daun-pohon-s3 daun-pohon-kiri" viewBox="0 0 140 160">
+    <path d="M8,80 Q55,20 128,32 Q75,78 8,80 Z" fill="#6d822c" opacity="0.95"/>
+    <path d="M5,100 Q65,55 132,78 Q72,110 5,100 Z" fill="#8fa63e" opacity="0.92"/>
+    <path d="M10,120 Q58,95 115,125 Q62,142 10,120 Z" fill="#e6c04c" opacity="0.88"/>
+    <line x1="10" y1="82" x2="118" y2="42" stroke="#b5c95d" stroke-width="2.2" opacity="0.85"/>
+    <line x1="8" y1="102" x2="122" y2="82" stroke="#d4e382" stroke-width="2.2" opacity="0.85"/>
+  </svg>
+  <svg class="daun-pohon-s3 daun-pohon-kanan" viewBox="0 0 140 160">
+    <path d="M8,80 Q55,20 128,32 Q75,78 8,80 Z" fill="#6d822c" opacity="0.95"/>
+    <path d="M5,100 Q65,55 132,78 Q72,110 5,100 Z" fill="#8fa63e" opacity="0.92"/>
+    <path d="M10,120 Q58,95 115,125 Q62,142 10,120 Z" fill="#e6c04c" opacity="0.88"/>
+    <line x1="10" y1="82" x2="118" y2="42" stroke="#b5c95d" stroke-width="2.2" opacity="0.85"/>
+    <line x1="8" y1="102" x2="122" y2="82" stroke="#d4e382" stroke-width="2.2" opacity="0.85"/>
+  </svg>
+
+  <!-- 10 Burung Kecil Terbang Terus -->
+  <svg class="burung-s3 b3-1"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-2"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-3"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-4"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-5"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-6"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-7"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-8"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-9"  viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+  <svg class="burung-s3 b3-10" viewBox="0 0 100 50" fill="#ffe299"><path d="M10,30 Q30,10 50,28 Q70,10 90,30 Q70,22 50,35 Q30,22 10,30 Z"/></svg>
+
+  <div class="konten">
+    <!-- 1. Foto Quote Muncul Pertama Perlahan -->
+    <div class="bungkus-foto-quote muncul-s3" style="--s3-delay: 0.2s;">
+      <svg class="bunga-samping-kiri" viewBox="0 0 120 150">
+        <path d="M95,70 Q45,10 10,25 Q35,55 85,75 Z" fill="#6b7a32"/>
+        <path d="M95,85 Q35,80 5,115 Q45,115 90,90 Z" fill="#8f3a26"/>
+        <circle cx="52" cy="75" r="24" fill="#d96b43"/>
+        <circle cx="38" cy="60" r="18" fill="#e8956b"/>
+        <circle cx="36" cy="88" r="18" fill="#c44d34"/>
+        <circle cx="62" cy="58" r="16" fill="#f3b88c"/>
+        <circle cx="48" cy="74" r="7" fill="#f6d89c"/>
+      </svg>
+      <svg class="bunga-samping-kanan" viewBox="0 0 120 150">
+        <path d="M95,70 Q45,10 10,25 Q35,55 85,75 Z" fill="#6b7a32"/>
+        <path d="M95,85 Q35,80 5,115 Q45,115 90,90 Z" fill="#8f3a26"/>
+        <circle cx="52" cy="75" r="24" fill="#d96b43"/>
+        <circle cx="38" cy="60" r="18" fill="#e8956b"/>
+        <circle cx="36" cy="88" r="18" fill="#c44d34"/>
+        <circle cx="62" cy="58" r="16" fill="#f3b88c"/>
+        <circle cx="48" cy="74" r="7" fill="#f6d89c"/>
+      </svg>
+      <div class="bingkai-quote">
+        <img src="quote.jpg" onerror="this.onerror=null; this.src='quote.jpeg';" alt="We Found Love">
+      </div>
+    </div>
+
+    <!-- 2. Tulisan Muncul Setelah Foto Secara Perlahan -->
+    <h2 class="judul-section muncul-s3" style="--s3-delay: 0.9s;">We Found Love</h2>
+    <p class="teks-ayat muncul-s3" style="--s3-delay: 1.55s;">
+      "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."
+    </p>
+    <p class="surat-ayat muncul-s3" style="--s3-delay: 2.2s;">- QS. Ar-Rum : 21 -</p>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 4: PROFIL MEMPELAI (SATU SLIDE RAPI: PRIA & WANITA)
+     ========================================================================= -->
+<section id="slide-4" class="kanvas-mempelai">
+  <div class="konten">
+    <div class="panel-oval-s4">
+      <h2 class="judul-section muncul-s4" style="--s4-delay: 0.15s;">We Are<br>Getting Married!</h2>
+      <p class="penjelasan-married muncul-s4" style="--s4-delay: 0.4s;">
+        Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah semoga ridho-Mu tercurah mengiringi pernikahan kami:
+      </p>
+
+      <!-- 1. Mempelai Pria (Hasbi) + Bunga Modern Samping -->
+      <div class="blok-mempelai">
+        <div class="wadah-foto-s4">
+          <svg class="bunga-modern-s4 bunga-modern-kiri muncul-s4" style="--s4-delay: 0.75s;" viewBox="0 0 80 140">
+            <path d="M45,130 Q38,75 56,22" stroke="#6c7d47" stroke-width="2.5" fill="none"/>
+            <ellipse cx="34" cy="95" rx="14" ry="7" transform="rotate(-28 34 95)" fill="#7d8f53"/>
+            <ellipse cx="58" cy="72" rx="13" ry="6.5" transform="rotate(25 58 72)" fill="#93a665"/>
+            <circle cx="56" cy="24" r="12" fill="#e69a78"/>
+            <circle cx="46" cy="18" r="9" fill="#f2b899"/>
+            <circle cx="64" cy="20" r="9" fill="#d97b59"/>
+            <circle cx="55" cy="24" r="4.5" fill="#f7dc94"/>
+            <circle cx="42" cy="48" r="8" fill="#ebb08d"/>
+            <circle cx="42" cy="48" r="3" fill="#f7dc94"/>
+          </svg>
+          <svg class="bunga-modern-s4 bunga-modern-kanan muncul-s4" style="--s4-delay: 0.75s;" viewBox="0 0 80 140">
+            <path d="M45,130 Q38,75 56,22" stroke="#6c7d47" stroke-width="2.5" fill="none"/>
+            <ellipse cx="34" cy="95" rx="14" ry="7" transform="rotate(-28 34 95)" fill="#7d8f53"/>
+            <ellipse cx="58" cy="72" rx="13" ry="6.5" transform="rotate(25 58 72)" fill="#93a665"/>
+            <circle cx="56" cy="24" r="12" fill="#e69a78"/>
+            <circle cx="46" cy="18" r="9" fill="#f2b899"/>
+            <circle cx="64" cy="20" r="9" fill="#d97b59"/>
+            <circle cx="55" cy="24" r="4.5" fill="#f7dc94"/>
+            <circle cx="42" cy="48" r="8" fill="#ebb08d"/>
+            <circle cx="42" cy="48" r="3" fill="#f7dc94"/>
+          </svg>
+
+          <div class="bingkai-solo muncul-s4" style="--s4-delay: 0.65s;">
+            <img id="foto-pria-s4" src="3pria.jpg" alt="Hasbi">
+          </div>
+        </div>
+
+        <div class="muncul-s4" style="--s4-delay: 0.95s;">
+          <h3 class="nama-panggilan">Hasbi</h3>
+          <p class="nama-lengkap">MUHAMMAD HASBI GHIBRAN</p>
+          <p class="ortu-solo">Putra dari Bapak [Nama Ayah Hasbi]<br>&amp; Ibu [Nama Ibu Hasbi]</p>
+        </div>
+      </div>
+
+      <div class="simbol-dan muncul-s4" style="--s4-delay: 1.25s;">&amp;</div>
+
+      <!-- 2. Mempelai Wanita (Septi) + Bunga Modern Samping -->
+      <div class="blok-mempelai" style="margin-bottom: 0;">
+        <div class="wadah-foto-s4">
+          <svg class="bunga-modern-s4 bunga-modern-kiri muncul-s4" style="--s4-delay: 1.6s;" viewBox="0 0 80 140">
+            <path d="M45,130 Q38,75 56,22" stroke="#6c7d47" stroke-width="2.5" fill="none"/>
+            <ellipse cx="34" cy="95" rx="14" ry="7" transform="rotate(-28 34 95)" fill="#7d8f53"/>
+            <ellipse cx="58" cy="72" rx="13" ry="6.5" transform="rotate(25 58 72)" fill="#93a665"/>
+            <circle cx="56" cy="24" r="12" fill="#e69a78"/>
+            <circle cx="46" cy="18" r="9" fill="#f2b899"/>
+            <circle cx="64" cy="20" r="9" fill="#d97b59"/>
+            <circle cx="55" cy="24" r="4.5" fill="#f7dc94"/>
+            <circle cx="42" cy="48" r="8" fill="#ebb08d"/>
+            <circle cx="42" cy="48" r="3" fill="#f7dc94"/>
+          </svg>
+          <svg class="bunga-modern-s4 bunga-modern-kanan muncul-s4" style="--s4-delay: 1.6s;" viewBox="0 0 80 140">
+            <path d="M45,130 Q38,75 56,22" stroke="#6c7d47" stroke-width="2.5" fill="none"/>
+            <ellipse cx="34" cy="95" rx="14" ry="7" transform="rotate(-28 34 95)" fill="#7d8f53"/>
+            <ellipse cx="58" cy="72" rx="13" ry="6.5" transform="rotate(25 58 72)" fill="#93a665"/>
+            <circle cx="56" cy="24" r="12" fill="#e69a78"/>
+            <circle cx="46" cy="18" r="9" fill="#f2b899"/>
+            <circle cx="64" cy="20" r="9" fill="#d97b59"/>
+            <circle cx="55" cy="24" r="4.5" fill="#f7dc94"/>
+            <circle cx="42" cy="48" r="8" fill="#ebb08d"/>
+            <circle cx="42" cy="48" r="3" fill="#f7dc94"/>
+          </svg>
+
+          <div class="bingkai-solo muncul-s4" style="--s4-delay: 1.5s;">
+            <img id="foto-wanita-s4" src="3.wanita.jpg" alt="Septi">
+          </div>
+        </div>
+
+        <div class="muncul-s4" style="--s4-delay: 1.8s;">
+          <h3 class="nama-panggilan">Septi</h3>
+          <p class="nama-lengkap">SEPTI [NAMA LENGKAP]</p>
+          <p class="ortu-solo">Putri dari Bapak [Nama Ayah Septi]<br>&amp; Ibu [Nama Ibu Septi]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 5: JADWAL ACARA, LOKASI & GAMBAR DENAH.JPG
+     ========================================================================= -->
+<section id="slide-5" class="kanvas-acara">
+  <div class="konten">
+    <h2 class="judul-section muncul-scroll" style="--delay: 0.1s;">Save The Date</h2>
+
+    <div class="grid-countdown muncul-scroll" style="--delay: 0.3s;">
+      <div class="kotak-waktu"><div id="cd-hari" class="angka-waktu">00</div><div class="label-waktu">Hari</div></div>
+      <div class="kotak-waktu"><div id="cd-jam" class="angka-waktu">00</div><div class="label-waktu">Jam</div></div>
+      <div class="kotak-waktu"><div id="cd-menit" class="angka-waktu">00</div><div class="label-waktu">Menit</div></div>
+      <div class="kotak-waktu"><div id="cd-detik" class="angka-waktu">00</div><div class="label-waktu">Detik</div></div>
+    </div>
+
+    <!-- Akad Nikah & Resepsi Dijadikan Satu Kotak -->
+    <div class="kartu-acara muncul-scroll" style="--delay: 0.5s;">
+      <h3 class="judul-acara">Akad Nikah</h3>
+      <p class="detail-acara">
+        <strong>[Hari, Tanggal Akad 2027]</strong><br>
+        Pukul 08.00 WIB s/d Selesai<br>
+        [Alamat Akad, Lampung Utara]
+      </p>
+
+      <div class="pemisah-acara-dalam"></div>
+
+      <h3 class="judul-acara">Resepsi Pernikahan</h3>
+      <p class="detail-acara" style="margin-bottom: 0;">
+        <strong>[Hari, Tanggal Resepsi 2027]</strong><br>
+        Pukul 10.00 WIB s/d Selesai<br>
+        [Alamat Resepsi, Lampung Utara]
+      </p>
+    </div>
+
+    <!-- Tombol Buka Google Maps -->
+    <div class="muncul-scroll" style="--delay: 0.7s;">
+      <a href="https://maps.google.com/?q=Lampung+Utara" target="_blank" class="tombol-emas">📍 Buka Google Maps</a>
+    </div>
+
+    <!-- Gambar Denah Lokasi (denah.jpg) di Bawah Tombol Maps -->
+    <div class="kotak-denah-s5 muncul-scroll" style="--delay: 0.9s;">
+      <img src="denah.jpg" onerror="this.onerror=null; this.src='denah.jpeg';" alt="Denah Lokasi Acara">
+    </div>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 6: GALERI 8 FOTO & VIDEO YOUTUBE
+     ========================================================================= -->
+<section id="slide-6" class="kanvas-galeri">
+  <div class="konten">
+    <h2 class="judul-section muncul-s6" style="--s6-delay: 0.1s;">Our Gallery &amp; Video</h2>
+
+    <!-- 8 Foto Muncul Perlahan Satu Per Satu (2 Kolom x 4 Baris) -->
+    <div class="grid-galeri-8">
+      <div class="item-galeri muncul-s6" style="--s6-delay: 0.25s;"><img src="hasbi.jpg" onerror="this.onerror=null; this.src='galeri1.jpg';" alt="Foto 1"></div>
+      <div class="item-galeri muncul-s6" style="--s6-delay: 0.50s;"><img src="septi.jpg" onerror="this.onerror=null; this.src='galeri2.jpg';" alt="Foto 2"></div>
+      <div class="item-galeri muncul-s6" style="--s6-delay: 0.75s;"><img src="hasbi.jpg" onerror="this.onerror=null; this.src='galeri3.jpg';" alt="Foto 3"></div>
+      <div class="item-galeri muncul-s6" style="--s6-delay: 1.00s;"><img src="septi.jpg" onerror="this.onerror=null; this.src='galeri4.jpg';" alt="Foto 4"></div>
+      <div class="item-galeri muncul-s6" style="--s6-delay: 1.25s;"><img src="hasbi.jpg" onerror="this.onerror=null; this.src='galeri5.jpg';" alt="Foto 5"></div>
+      <div class="item-galeri muncul-s6" style="--s6-delay: 1.50s;"><img src="septi.jpg" onerror="this.onerror=null; this.src='galeri6.jpg';" alt="Foto 6"></div>
+      <div class="item-galeri muncul-s6" style="--s6-delay: 1.75s;"><img src="hasbi.jpg" onerror="this.onerror=null; this.src='galeri7.jpg';" alt="Foto 7"></div>
+      <div class="item-galeri muncul-s6" style="--s6-delay: 2.00s;"><img src="septi.jpg" onerror="this.onerror=null; this.src='galeri8.jpg';" alt="Foto 8"></div>
+    </div>
+
+    <!-- Video YouTube Muncul Setelah Foto ke-8 -->
+    <div class="video-box muncul-s6" style="--s6-delay: 2.30s;">
+      <iframe
+        src="https://www.youtube.com/embed/-LkXOuHuivE"
+        title="Video YouTube Hasbi & Septi"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 7: LOVE STORY
+     ========================================================================= -->
+<section id="slide-7" class="kanvas-story">
+  <div class="konten">
+    <h2 class="judul-section muncul-scroll" style="--delay: 0.1s;">Our Love Story</h2>
+
+    <div class="kartu-story muncul-scroll" style="--delay: 0.3s;">
+      <div class="tahun-story">✨ Awal Pertemuan</div>
+      <p class="isi-story">Pertemuan sederhana yang menjadi awal kisah indah penuh doa dan saling menguatkan.</p>
+    </div>
+
+    <div class="kartu-story muncul-scroll" style="--delay: 0.55s;">
+      <div class="tahun-story">💍 Lamaran &amp; Komitmen</div>
+      <p class="isi-story">Dengan restu keluarga besar, kami melangkah mantap menuju ikatan halal.</p>
+    </div>
+
+    <div class="kartu-story muncul-scroll" style="--delay: 0.8s;">
+      <div class="tahun-story">🤍 Hari Bahagia (2027)</div>
+      <p class="isi-story">InsyaAllah menyatukan cinta dalam pernikahan yang sakinah, mawaddah, warahmah.</p>
+    </div>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 8: GIFT & WISHES
+     ========================================================================= -->
+<section id="slide-8" class="kanvas-gift">
+  <div class="konten">
+    <h2 class="judul-section muncul-scroll" style="--delay: 0.1s;">Wedding Gift</h2>
+
+    <div class="kartu-rekening muncul-scroll" style="--delay: 0.25s;">
+      <div class="nama-bank">BANK / E-WALLET HASBI</div>
+      <div class="nomor-rek">1234567890</div>
+      <div class="atas-nama">a.n. Muhammad Hasbi Ghibran</div>
+      <button class="tombol-emas" style="padding: 6px 16px; font-size: 11.5px;" onclick="salinRek('1234567890')">📋 Salin Nomor</button>
+    </div>
+
+    <div class="kartu-rekening muncul-scroll" style="--delay: 0.4s;">
+      <div class="nama-bank">BANK / E-WALLET SEPTI</div>
+      <div class="nomor-rek">081234567890</div>
+      <div class="atas-nama">a.n. Septi</div>
+      <button class="tombol-emas" style="padding: 6px 16px; font-size: 11.5px;" onclick="salinRek('081234567890')">📋 Salin Nomor</button>
+    </div>
+
+    <h2 class="judul-section muncul-scroll" style="--delay: 0.55s; margin-top: 12px;">Wishes &amp; RSVP</h2>
+    <div class="form-ucapan muncul-scroll" style="--delay: 0.7s;">
+      <input type="text" id="input-nama" class="input-undangan" placeholder="Nama Anda...">
+      <select id="input-hadir" class="select-undangan">
+        <option value="Hadir">InsyaAllah Hadir</option>
+        <option value="Masih Ragu">Masih Ragu</option>
+        <option value="Tidak Hadir">Maaf Belum Bisa Hadir</option>
+      </select>
+      <textarea id="input-pesan" rows="2" class="textarea-undangan" placeholder="Tulis ucapan &amp; doa..."></textarea>
+      <button class="tombol-emas" style="width: 100%;" onclick="kirimUcapan()">💌 Kirim Ucapan</button>
+
+      <div id="daftar-ucapan" class="daftar-ucapan">
+        <div class="item-ucapan">
+          <span class="pengirim-ucapan">Keluarga Besar Lampung Utara</span><span class="status-hadir">Hadir</span>
+          <p class="teks-ucapan">Semoga Allah melimpahkan keberkahan dan kebahagiaan untuk Hasbi &amp; Septi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pemisah-section"></div>
+
+<!-- =========================================================================
+     SLIDE 9: PENUTUP (penutup.jpg + FILTER GRADIENT NAIK DARI BAWAH)
+     ========================================================================= -->
+<section id="slide-9" class="kanvas-penutup">
+  <div class="filter-bawah-penutup"></div>
+  <div class="konten">
+    <p class="teks-penutup muncul-scroll" style="--delay: 0.15s;">
+      Suatu kebahagiaan &amp; kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do’a restu kepada kami.
+    </p>
+    <h2 class="judul-section muncul-scroll" style="--delay: 0.4s;">Hasbi &amp; Septi</h2>
+    <p class="keluarga-penutup muncul-scroll" style="--delay: 0.65s;">
+      Keluarga Besar [Keluarga Hasbi]<br>&amp;<br>Keluarga Besar [Keluarga Septi]
+    </p>
+  </div>
+</section>
+
+<!-- =========================================================================
+     AUDIO MUSIK LATAR, TOMBOL KONTROL MELAYANG & NAVIGASI BAWAH
+     ========================================================================= -->
+<audio id="musik-latar" preload="auto" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="kontrol-melayang">
+  <button id="btn-musik" class="btn-bulat" onclick="toggleMusik()" title="Putar / Jeda Musik">🎵</button>
+  <button id="btn-scroll" class="btn-bulat" onclick="toggleAutoScroll()" title="Gulir Otomatis">▶️</button>
+</div>
+
+<nav class="nav-bawah">
+  <a href="#slide-1"><span class="ikon">🏠</span>Awal</a>
+  <a href="#slide-3"><span class="ikon">💌</span>Quote</a>
+  <a href="#slide-4"><span class="ikon">💑</span>Mempelai</a>
+  <a href="#slide-5"><span class="ikon">📅</span>Acara</a>
+  <a href="#slide-6"><span class="ikon">🖼️</span>Galeri</a>
+  <a href="#slide-7"><span class="ikon">📖</span>Story</a>
+  <a href="#slide-8"><span class="ikon">🎁</span>Gift</a>
+  <a href="#slide-9"><span class="ikon">🙏</span>Akhir</a>
+</nav>
+
+<!-- =========================================================================
+     JAVASCRIPT: KONFIGURASI, NAMA TAMU, AUTO-SCROLL & SCROLL REVEAL
+     ========================================================================= -->
+<script>
+  // 0. Pembaca Konfigurasi Otomatis (localStorage -> config.json)
+  let targetAcara = new Date("January 3, 2027 08:00:00").getTime();
+
+  function terapkanKonfigurasi(cfg) {
+    if (!cfg) return;
+    if (cfg.judulHalaman) document.title = cfg.judulHalaman;
+    if (cfg.tanggalCountdown) {
+      const parsed = new Date(cfg.tanggalCountdown).getTime();
+      if (!isNaN(parsed)) targetAcara = parsed;
+    }
+
+    const audioEl = document.getElementById('musik-latar');
+    if (audioEl && cfg.musik) {
+      const srcEl = audioEl.querySelector('source');
+      if (srcEl && srcEl.getAttribute('src') !== cfg.musik) {
+        srcEl.src = cfg.musik;
+        audioEl.load();
+      }
+    }
+
+    const vidEl = document.getElementById('video-opening-s2');
+    if (vidEl && cfg.videoSlide2) {
+      const vSrc = vidEl.querySelector('source');
+      if (vSrc && vSrc.getAttribute('src') !== cfg.videoSlide2) {
+        vSrc.src = cfg.videoSlide2;
+        vidEl.load();
+      }
+    }
+
+    const mapsBtn = document.querySelector('#slide-5 a.tombol-emas');
+    if (mapsBtn && cfg.linkMaps) mapsBtn.href = cfg.linkMaps;
+
+    const ytFrame = document.querySelector('#slide-6 .video-box iframe');
+    if (ytFrame && cfg.youtubeEmbedUrl) ytFrame.src = cfg.youtubeEmbedUrl;
+
+    if (cfg.foto) {
+      const f = cfg.foto;
+      const s1Img = document.querySelector('.bingkai-bg1-s1 img');
+      if (s1Img && f.fotoSlide1) s1Img.src = f.fotoSlide1;
+
+      const bg2Layer = document.querySelector('.lapisan-bg2-s2');
+      if (bg2Layer && f.bgSlide2) bg2Layer.style.backgroundImage = `url('${f.bgSlide2}')`;
+
+      const bingkaiS2 = document.querySelector('.kartu-bingkai-s2');
+      if (bingkaiS2 && f.bingkaiSlide2) bingkaiS2.style.backgroundImage = `url('${f.bingkaiSlide2}')`;
+
+      const quoteImg = document.querySelector('.bingkai-quote img');
+      if (quoteImg && f.fotoQuote) quoteImg.src = f.fotoQuote;
+
+      const bg4 = document.querySelector('.kanvas-mempelai');
+      if (bg4 && f.bgMempelai) bg4.style.backgroundImage = `url('${f.bgMempelai}')`;
+
+      const priaImg = document.getElementById('foto-pria-s4');
+      if (priaImg && f.fotoPria) priaImg.src = f.fotoPria;
+
+      const wanitaImg = document.getElementById('foto-wanita-s4');
+      if (wanitaImg && f.fotoWanita) wanitaImg.src = f.fotoWanita;
+
+      const denahImg = document.querySelector('.kotak-denah-s5 img');
+      if (denahImg && f.fotoDenah) denahImg.src = f.fotoDenah;
+
+      const penutup = document.querySelector('.kanvas-penutup');
+      if (penutup && f.fotoPenutup) penutup.style.backgroundImage = `url('${f.fotoPenutup}')`;
+
+      if (Array.isArray(f.galeri) && f.galeri.length) {
+        const imgs = document.querySelectorAll('.grid-galeri-8 .item-galeri img');
+        imgs.forEach((img, idx) => {
+          if (f.galeri[idx]) img.src = f.galeri[idx];
+        });
+      }
+    }
+
+    if (cfg.teks) {
+      const t = cfg.teks;
+      const setTxt = (sel, val) => {
+        const el = document.querySelector(sel);
+        if (el && typeof val === 'string') el.innerText = val;
+      };
+      setTxt('#slide-1 .judul-besar', t.namaPasangan);
+      setTxt('.teks-atas-bingkai-s2', t.teksAtasBingkaiS2);
+      setTxt('.nama-bingkai-s2', t.namaBingkaiS2);
+      setTxt('.tanggal-bingkai-s2', t.tanggalBingkaiS2);
+      setTxt('#slide-3 .judul-section', t.judulQuote);
+      setTxt('.teks-ayat', t.isiQuote);
+      setTxt('.surat-ayat', t.sumberQuote);
+      setTxt('.penjelasan-married', t.penjelasanMempelai);
+
+      const blokPria = document.querySelectorAll('.panel-oval-s4 .blok-mempelai')[0];
+      if (blokPria) {
+        const np = blokPria.querySelector('.nama-panggilan');
+        const nl = blokPria.querySelector('.nama-lengkap');
+        const os = blokPria.querySelector('.ortu-solo');
+        if (np && t.panggilanPria) np.innerText = t.panggilanPria;
+        if (nl && t.lengkapPria) nl.innerText = t.lengkapPria;
+        if (os && t.ortuPria) os.innerText = t.ortuPria;
+      }
+
+      const blokWanita = document.querySelectorAll('.panel-oval-s4 .blok-mempelai')[1];
+      if (blokWanita) {
+        const np = blokWanita.querySelector('.nama-panggilan');
+        const nl = blokWanita.querySelector('.nama-lengkap');
+        const os = blokWanita.querySelector('.ortu-solo');
+        if (np && t.panggilanWanita) np.innerText = t.panggilanWanita;
+        if (nl && t.lengkapWanita) nl.innerText = t.lengkapWanita;
+        if (os && t.ortuWanita) os.innerText = t.ortuWanita;
+      }
+
+      const detailAcaraEls = document.querySelectorAll('#slide-5 .kartu-acara .detail-acara');
+      if (detailAcaraEls[0] && t.detailAkad) detailAcaraEls[0].innerText = t.detailAkad;
+      if (detailAcaraEls[1] && t.detailResepsi) detailAcaraEls[1].innerText = t.detailResepsi;
+
+      const kartuStory = document.querySelectorAll('#slide-7 .kartu-story');
+      [[0,'story1Judul','story1Isi'],[1,'story2Judul','story2Isi'],[2,'story3Judul','story3Isi']].forEach(([i,kJ,kI]) => {
+        if (kartuStory[i]) {
+          const j = kartuStory[i].querySelector('.tahun-story');
+          const isi = kartuStory[i].querySelector('.isi-story');
+          if (j && t[kJ]) j.innerText = t[kJ];
+          if (isi && t[kI]) isi.innerText = t[kI];
+        }
+      });
+
+      const kartuRek = document.querySelectorAll('#slide-8 .kartu-rekening');
+      if (kartuRek[0]) {
+        if (t.rekening1Bank) kartuRek[0].querySelector('.nama-bank').innerText = t.rekening1Bank;
+        if (t.rekening1Nomor) {
+          kartuRek[0].querySelector('.nomor-rek').innerText = t.rekening1Nomor;
+          kartuRek[0].querySelector('button').setAttribute('onclick', `salinRek('${t.rekening1Nomor}')`);
+        }
+        if (t.rekening1Nama) kartuRek[0].querySelector('.atas-nama').innerText = t.rekening1Nama;
+      }
+      if (kartuRek[1]) {
+        if (t.rekening2Bank) kartuRek[1].querySelector('.nama-bank').innerText = t.rekening2Bank;
+        if (t.rekening2Nomor) {
+          kartuRek[1].querySelector('.nomor-rek').innerText = t.rekening2Nomor;
+          kartuRek[1].querySelector('button').setAttribute('onclick', `salinRek('${t.rekening2Nomor}')`);
+        }
+        if (t.rekening2Nama) kartuRek[1].querySelector('.atas-nama').innerText = t.rekening2Nama;
+      }
+
+      setTxt('.teks-penutup', t.teksPenutup);
+      setTxt('.keluarga-penutup', t.keluargaPenutup);
+    }
+  }
+
+  const lokalCfg = localStorage.getItem('hasbi_septi_undangan_config_v1');
+  if (lokalCfg) {
+    try { terapkanKonfigurasi(JSON.parse(lokalCfg)); } catch (e) {}
+  } else {
+    fetch('config.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d) terapkanKonfigurasi(d); })
+      .catch(() => {});
+  }
+
+  // 1. Nama Tamu dari URL (?to=NamaTamu)
+  const namaTamu = new URLSearchParams(window.location.search).get('to');
+  if (namaTamu) {
+    document.getElementById('nama-tamu-undangan').textContent = namaTamu;
+    document.getElementById('input-nama').value = namaTamu;
+  }
+
+  // 2. Musik & Auto-Scroll (Lagu langsung putar saat klik Buka Undangan)
+  const audio = document.getElementById('musik-latar');
+  let musikAktif = false;
+  let autoScrollInterval = null;
+
+  function putarLaguSekarang() {
+    if (!audio) return;
+    audio.muted = false;
+    audio.volume = 1.0;
+
+    if (audio.readyState === 0) {
+      audio.load();
+    }
+
+    const janjiPutar = audio.play();
+    if (janjiPutar !== undefined) {
+      janjiPutar.then(() => {
+        musikAktif = true;
+        document.getElementById('btn-musik').textContent = '🔊';
+      }).catch(() => {});
+    }
+  }
+
+  function mulaiAutoScroll() {
+    if (autoScrollInterval) return;
+    document.getElementById('btn-scroll').textContent = '⏸️';
+    autoScrollInterval = setInterval(() => {
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        hentikanAutoScroll();
+        return;
+      }
+      window.scrollBy(0, 2);
+    }, 24);
+  }
+
+  function hentikanAutoScroll() {
+    if (autoScrollInterval) {
+      clearInterval(autoScrollInterval);
+      autoScrollInterval = null;
+      document.getElementById('btn-scroll').textContent = '▶️';
+    }
+  }
+
+  function bukaUndangan() {
+    putarLaguSekarang();
+    document.getElementById('slide-2').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(mulaiAutoScroll, 1300);
+  }
+
+  function toggleMusik() {
+    if (!audio.paused) {
+      audio.pause();
+      musikAktif = false;
+      document.getElementById('btn-musik').textContent = '🎵';
+    } else {
+      putarLaguSekarang();
+    }
+  }
+
+  function toggleAutoScroll() {
+    if (autoScrollInterval) hentikanAutoScroll();
+    else mulaiAutoScroll();
+  }
+
+  // Pause auto-scroll jika user menggulir manual / menyentuh layar / klik navigasi bawah
+  ['wheel', 'touchstart', 'pointerdown'].forEach(evt => {
+    window.addEventListener(evt, () => {
+      if (autoScrollInterval) hentikanAutoScroll();
+    }, { passive: true });
+  });
+
+  document.querySelectorAll('.nav-bawah a').forEach(link => {
+    link.addEventListener('click', () => hentikanAutoScroll());
+  });
+
+  // 2B. Video Kecepatan Asli + Bingkai & Tulisan Langsung Muncul Bersamaan
+  const slide2El = document.getElementById('slide-2');
+  const videoS2El = document.getElementById('video-opening-s2');
+  let timerCadanganS2 = null;
+
+  function picuAkhirVideoS2() {
+    if (slide2El) {
+      slide2El.classList.add('selesai-video-s2');
+    }
+  }
+
+  if (videoS2El) {
+    videoS2El.addEventListener('ended', picuAkhirVideoS2);
+  }
+
+  const observerSlide2 = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        slide2El.classList.remove('selesai-video-s2');
+        slide2El.classList.remove('aktif-s2');
+        void slide2El.offsetWidth;
+        slide2El.classList.add('aktif-s2');
+
+        clearTimeout(timerCadanganS2);
+        if (videoS2El) {
+          videoS2El.currentTime = 0;
+          videoS2El.playbackRate = 1.0;
+          videoS2El.play().catch(() => {
+            picuAkhirVideoS2();
+          });
+          const durasiMs = (videoS2El.duration && isFinite(videoS2El.duration))
+            ? (videoS2El.duration * 1000) + 200
+            : 6000;
+          timerCadanganS2 = setTimeout(picuAkhirVideoS2, durasiMs);
+        } else {
+          picuAkhirVideoS2();
+        }
+      } else {
+        clearTimeout(timerCadanganS2);
+        slide2El.classList.remove('aktif-s2');
+        if (videoS2El) videoS2El.pause();
+      }
+    });
+  }, { threshold: 0.25 });
+
+  if (slide2El) observerSlide2.observe(slide2El);
+
+  // 3. Animasi Muncul Perlahan Slide Umum
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('terlihat');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.muncul-scroll').forEach(el => observer.observe(el));
+
+  // 4. Animasi Muncul Perlahan Khusus Slide 3 Saat Masuk Layar (Atas / Bawah)
+  const observerSlide3 = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const elemenS3 = entry.target.querySelectorAll('.muncul-s3');
+      if (entry.isIntersecting) {
+        elemenS3.forEach(el => {
+          el.classList.remove('aktif-s3');
+          void el.offsetWidth;
+          el.classList.add('aktif-s3');
+        });
+      } else {
+        elemenS3.forEach(el => el.classList.remove('aktif-s3'));
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const slide3El = document.getElementById('slide-3');
+  if (slide3El) observerSlide3.observe(slide3El);
+
+  // 5. Animasi Ulang Berurutan Khusus Slide 4 Saat Keluar-Masuk Layar
+  const observerSlide4 = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const elemenS4 = entry.target.querySelectorAll('.muncul-s4');
+      if (entry.isIntersecting) {
+        elemenS4.forEach(el => {
+          el.classList.remove('aktif-s4');
+          void el.offsetWidth;
+          el.classList.add('aktif-s4');
+        });
+      } else {
+        elemenS4.forEach(el => el.classList.remove('aktif-s4'));
+      }
+    });
+  }, { threshold: 0.18 });
+
+  const slide4El = document.getElementById('slide-4');
+  if (slide4El) observerSlide4.observe(slide4El);
+
+  // 6. Countdown Acara
+  setInterval(() => {
+    const selisih = targetAcara - new Date().getTime();
+    if (selisih > 0) {
+      document.getElementById("cd-hari").textContent  = Math.floor(selisih / (1000 * 60 * 60 * 24));
+      document.getElementById("cd-jam").textContent   = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("cd-menit").textContent = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("cd-detik").textContent = Math.floor((selisih % (1000 * 60)) / 1000);
+    }
+  }, 1000);
+
+  // 7. Animasi Muncul Satu Per Satu & Hilang Saat Keluar Slide 6 (Our Gallery)
+  const observerSlide6 = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const elemenS6 = entry.target.querySelectorAll('.muncul-s6');
+      if (entry.isIntersecting) {
+        elemenS6.forEach(el => {
+          el.classList.remove('aktif-s6');
+          void el.offsetWidth;
+          el.classList.add('aktif-s6');
+        });
+      } else {
+        elemenS6.forEach(el => el.classList.remove('aktif-s6'));
+      }
+    });
+  }, { threshold: 0.12 });
+
+  const slide6El = document.getElementById('slide-6');
+  if (slide6El) observerSlide6.observe(slide6El);
+
+  // 8. Salin Rekening & Kirim Ucapan
+  function salinRek(nomor) {
+    navigator.clipboard.writeText(nomor);
+    alert("Nomor rekening " + nomor + " disalin.");
+  }
+
+  function kirimUcapan() {
+    const nama  = document.getElementById('input-nama').value.trim();
+    const hadir = document.getElementById('input-hadir').value;
+    const pesan = document.getElementById('input-pesan').value.trim();
+    if (!nama || !pesan) {
+      alert("Lengkapi nama dan ucapan terlebih dahulu.");
+      return;
+    }
+    const item = document.createElement('div');
+    item.className = 'item-ucapan';
+    item.innerHTML = `<span class="pengirim-ucapan">${nama}</span><span class="status-hadir">${hadir}</span><p class="teks-ucapan">${pesan}</p>`;
+    document.getElementById('daftar-ucapan').prepend(item);
+    document.getElementById('input-pesan').value = '';
+  }
+</script>
+
+</body>
+</html>

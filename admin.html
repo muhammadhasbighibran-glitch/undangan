@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Pengaturan Undangan Hasbi & Septi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1f0404;
+    color: #fce8d5;
+    font-family: 'Playfair Display', serif;
+    padding: 16px 12px 95px 12px;
+    display: flex;
+    justify-content: center;
+  }
+  .wadah {
+    width: 100%;
+    max-width: 680px;
+    background: #330707;
+    border: 2px solid #d4af37;
+    border-radius: 18px;
+    padding: 20px 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+  }
+  h1 {
+    color: #f6d89c;
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .sub {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #f3d7ba;
+    margin-bottom: 16px;
+  }
+  .kotak-slide {
+    background: rgba(24, 3, 3, 0.55);
+    border: 1.5px solid rgba(212, 175, 55, 0.65);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .judul-slide {
+    color: #f6d89c;
+    font-size: 16px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    color: #fce8d5;
+    margin-bottom: 4px;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid #d4af37;
+    background: #fff9f2;
+    color: #2b0404;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+  }
+  textarea { min-height: 64px; resize: vertical; }
+  .baris-upload {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .baris-upload input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+  }
+  .btn-pilih-file {
+    background: linear-gradient(135deg, #d4af37, #f6d89c);
+    color: #2b0404;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    border: none;
+    display: inline-block;
+  }
+  .preview-foto {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid #d4af37;
+    background: #1a0303;
+    display: block;
+  }
+  .grid-galeri-admin {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .item-galeri-admin {
+    background: rgba(58, 8, 8, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .bar-bawah {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #220404;
+    border-top: 2px solid #d4af37;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    z-index: 99;
+  }
+  .btn-aksi {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-simpan { background: #d4af37; color: #2b0404; }
+  .btn-download { background: #2e7d32; color: #fff; }
+  .btn-buka { background: #8a1c1c; color: #f6d89c; border: 1px solid #d4af37; }
+  .btn-reset { background: #444; color: #fff; }
+  .notif {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1b5e20;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1.5px solid #d4af37;
+    font-size: 13px;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  }
+</style>
+</head>
+<body>
+
+<div id="notif" class="notif"></div>
+
+<div class="wadah">
+  <h1>Pengaturan Undangan Hasbi &amp; Septi</h1>
+  <p class="sub">
+    Urutan pengaturan di bawah disusun dari <strong>Slide 1 sampai Slide 9</strong>. Anda bisa langsung menekan tombol <strong>Pilih Foto dari HP</strong> untuk mengganti gambar tanpa mengetik kode. Setelah selesai, tekan <strong>Simpan ke Browser</strong> untuk cek hasil, atau <strong>Download config.json</strong> untuk di-upload ke GitHub / hosting.
+  </p>
+
+  <!-- SLIDE 1 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 1 — Sampul Pembuka &amp; Musik Latar</div>
+
+    <label>Judul Tab Browser</label>
+    <input type="text" id="judulHalaman" value="Undangan Pernikahan Hasbi & Septi">
+
+    <label>Nama Pasangan di Sampul</label>
+    <input type="text" id="namaPasangan" value="Hasbi & Septi">
+
+    <label>Foto Sampul Utama (bg1.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-fotoSlide1" class="preview-foto" src="bg1.jpg" alt="Preview">
+      <input type="text" id="fotoSlide1" value="bg1.jpg" oninput="updatePrev('fotoSlide1')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'fotoSlide1')">
+      </label>
+    </div>
+
+    <label>Musik Latar (Pilih file MP3 dari HP atau ketik nama file)</label>
+    <div class="baris-upload">
+      <input type="text" id="musik" value="musik.mp3">
+      <label class="btn-pilih-file">🎵 Pilih Lagu MP3
+        <input type="file" accept="audio/*" hidden onchange="pilihAudio(this, 'musik')">
+      </label>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 2 — Opening Video &amp; Bingkai Emas</div>
+
+    <label>Nama File Video Pembuka (contoh: vidio.mp4)</label>
+    <input type="text" id="videoSlide2" value="vidio.mp4">
+
+    <label>Gambar Background Setelah Video Selesai (bg2.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-bgSlide2" class="preview-foto" src="bg2.jpg" alt="Preview">
+      <input type="text" id="bgSlide2" value="bg2.jpg" oninput="updatePrev('bgSlide2')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'bgSlide2')">
+      </label>
+    </div>
+
+    <label>Gambar Bingkai Tengah (bingkai.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-bingkaiSlide2" class="preview-foto" src="bingkai.jpg" alt="Preview">
+      <input type="text" id="bingkaiSlide2" value="bingkai.jpg" oninput="updatePrev('bingkaiSlide2')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'bingkaiSlide2')">
+      </label>
+    </div>
+
+    <label>Tulisan Atas Bingkai (Baris 1)</label>
+    <input type="text" id="teksAtasBingkaiS2" value="The Wedding of">
+
+    <label>Nama Pasangan di Bingkai (Baris 2)</label>
+    <input type="text" id="namaBingkaiS2" value="Hasbi & Septi">
+
+    <label>Tanggal di Bingkai (Baris 3)</label>
+    <input type="text" id="tanggalBingkaiS2" value="03 . 01 . 2027">
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 3 — Quote / Ayat Suci</div>
+
+    <label>Foto Bingkai Quote (quote.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-fotoQuote" class="preview-foto" src="quote.jpg" alt="Preview">
+      <input type="text" id="fotoQuote" value="quote.jpg" oninput="updatePrev('fotoQuote')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'fotoQuote')">
+      </label>
+    </div>
+
+    <label>Judul Quote</label>
+    <input type="text" id="judulQuote" value="We Found Love">
+
+    <label>Isi Ayat / Quote</label>
+    <textarea id="isiQuote">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."</textarea>
+
+    <label>Sumber Ayat</label>
+    <input type="text" id="sumberQuote" value="- QS. Ar-Rum : 21 -">
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 4 — Profil Kedua Mempelai</div>
+
+    <label>Background Slide Mempelai (bg8.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-bgMempelai" class="preview-foto" src="bg8.jpg" alt="Preview">
+      <input type="text" id="bgMempelai" value="bg8.jpg" oninput="updatePrev('bgMempelai')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'bgMempelai')">
+      </label>
+    </div>
+
+    <label>Teks Pengantar Mempelai</label>
+    <textarea id="penjelasanMempelai">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah semoga ridho-Mu tercurah mengiringi pernikahan kami:</textarea>
+
+    <label>Foto Mempelai Pria (3pria.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-fotoPria" class="preview-foto" src="3pria.jpg" alt="Preview">
+      <input type="text" id="fotoPria" value="3pria.jpg" oninput="updatePrev('fotoPria')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'fotoPria')">
+      </label>
+    </div>
+
+    <label>Nama Panggilan Pria</label>
+    <input type="text" id="panggilanPria" value="Hasbi">
+
+    <label>Nama Lengkap Pria</label>
+    <input type="text" id="lengkapPria" value="MUHAMMAD HASBI GHIBRAN">
+
+    <label>Nama Orang Tua Pria</label>
+    <textarea id="ortuPria">Putra dari Bapak [Nama Ayah Hasbi] & Ibu [Nama Ibu Hasbi]</textarea>
+
+    <label>Foto Mempelai Wanita (3.wanita.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-fotoWanita" class="preview-foto" src="3.wanita.jpg" alt="Preview">
+      <input type="text" id="fotoWanita" value="3.wanita.jpg" oninput="updatePrev('fotoWanita')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'fotoWanita')">
+      </label>
+    </div>
+
+    <label>Nama Panggilan Wanita</label>
+    <input type="text" id="panggilanWanita" value="Septi">
+
+    <label>Nama Lengkap Wanita</label>
+    <input type="text" id="lengkapWanita" value="SEPTI [NAMA LENGKAP]">
+
+    <label>Nama Orang Tua Wanita</label>
+    <textarea id="ortuWanita">Putri dari Bapak [Nama Ayah Septi] & Ibu [Nama Ibu Septi]</textarea>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 5 — Save The Date, Google Maps &amp; Denah</div>
+
+    <label>Tanggal Hitung Mundur (Format: January 3, 2027 08:00:00)</label>
+    <input type="text" id="tanggalCountdown" value="January 3, 2027 08:00:00">
+
+    <label>Detail Waktu &amp; Alamat Akad Nikah</label>
+    <textarea id="detailAkad">Minggu, 03 Januari 2027
+Pukul 08.00 WIB s/d Selesai
+[Alamat Akad, Lampung Utara]</textarea>
+
+    <label>Detail Waktu &amp; Alamat Resepsi Pernikahan</label>
+    <textarea id="detailResepsi">Minggu, 03 Januari 2027
+Pukul 10.00 WIB s/d Selesai
+[Alamat Resepsi, Lampung Utara]</textarea>
+
+    <label>Link Tombol Buka Google Maps</label>
+    <input type="text" id="linkMaps" value="https://maps.google.com/?q=Lampung+Utara">
+
+    <label>Gambar Denah Lokasi di Bawah Tombol Maps (denah.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-fotoDenah" class="preview-foto" src="denah.jpg" alt="Preview">
+      <input type="text" id="fotoDenah" value="denah.jpg" oninput="updatePrev('fotoDenah')">
+      <label class="btn-pilih-file">📷 Pilih Foto Denah
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'fotoDenah')">
+      </label>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 6 — Galeri 8 Foto &amp; Video YouTube</div>
+
+    <label>Link Embed Video YouTube</label>
+    <input type="text" id="youtubeEmbedUrl" value="https://www.youtube.com/embed/-LkXOuHuivE">
+
+    <label>Pilih 8 Foto Galeri (Foto 1 sampai Foto 8)</label>
+    <div class="grid-galeri-admin" id="wadah-galeri-admin"></div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 7 — Our Love Story</div>
+
+    <label>Judul Cerita 1</label>
+    <input type="text" id="story1Judul" value="✨ Awal Pertemuan">
+    <label>Isi Cerita 1</label>
+    <textarea id="story1Isi">Pertemuan sederhana yang menjadi awal kisah indah penuh doa dan saling menguatkan.</textarea>
+
+    <label>Judul Cerita 2</label>
+    <input type="text" id="story2Judul" value="💍 Lamaran & Komitmen">
+    <label>Isi Cerita 2</label>
+    <textarea id="story2Isi">Dengan restu keluarga besar, kami melangkah mantap menuju ikatan halal.</textarea>
+
+    <label>Judul Cerita 3</label>
+    <input type="text" id="story3Judul" value="🤍 Hari Bahagia (2027)">
+    <label>Isi Cerita 3</label>
+    <textarea id="story3Isi">InsyaAllah menyatukan cinta dalam pernikahan yang sakinah, mawaddah, warahmah.</textarea>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 8 — Wedding Gift (Rekening)</div>
+
+    <label>Bank / E-Wallet 1</label>
+    <input type="text" id="rekening1Bank" value="BANK / E-WALLET HASBI">
+    <label>Nomor Rekening 1</label>
+    <input type="text" id="rekening1Nomor" value="1234567890">
+    <label>Atas Nama 1</label>
+    <input type="text" id="rekening1Nama" value="a.n. Muhammad Hasbi Ghibran">
+
+    <label>Bank / E-Wallet 2</label>
+    <input type="text" id="rekening2Bank" value="BANK / E-WALLET SEPTI">
+    <label>Nomor Rekening 2</label>
+    <input type="text" id="rekening2Nomor" value="081234567890">
+    <label>Atas Nama 2</label>
+    <input type="text" id="rekening2Nama" value="a.n. Septi">
+  </div>
+
+  <!-- SLIDE 9 -->
+  <div class="kotak-slide">
+    <div class="judul-slide">SLIDE 9 — Halaman Penutup</div>
+
+    <label>Foto Background Penutup (penutup.jpg)</label>
+    <div class="baris-upload">
+      <img id="prev-fotoPenutup" class="preview-foto" src="penutup.jpg" alt="Preview">
+      <input type="text" id="fotoPenutup" value="penutup.jpg" oninput="updatePrev('fotoPenutup')">
+      <label class="btn-pilih-file">📷 Pilih Foto HP
+        <input type="file" accept="image/*" hidden onchange="pilihGambar(this, 'fotoPenutup')">
+      </label>
+    </div>
+
+    <label>Ucapan Terima Kasih Penutup</label>
+    <textarea id="teksPenutup">Suatu kebahagiaan & kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do’a restu kepada kami.</textarea>
+
+    <label>Nama Keluarga Besar</label>
+    <textarea id="keluargaPenutup">Keluarga Besar [Keluarga Hasbi]
+&
+Keluarga Besar [Keluarga Septi]</textarea>
+  </div>
+</div>
+
+<!-- TOMBOL AKSI MELAYANG DI BAWAH -->
+<div class="bar-bawah">
+  <button class="btn-aksi btn-simpan" onclick="simpanKeBrowser()">💾 Simpan ke Browser</button>
+  <button class="btn-aksi btn-download" onclick="downloadConfig()">⬇️ Download config.json</button>
+  <button class="btn-aksi btn-buka" onclick="window.open('index.html', '_blank')">👁️ Lihat Undangan</button>
+  <button class="btn-aksi btn-reset" onclick="resetDefault()">🔄 Reset</button>
+</div>
+
+<script>
+  const KUNCI_STORAGE = 'hasbi_septi_undangan_config_v1';
+  const defaultGaleri = [
+    'hasbi.jpg', 'septi.jpg', 'hasbi.jpg', 'septi.jpg',
+    'hasbi.jpg', 'septi.jpg', 'hasbi.jpg', 'septi.jpg'
+  ];
+
+  // Buat 8 kotak upload galeri
+  const wadahGaleri = document.getElementById('wadah-galeri-admin');
+  for (let i = 0; i < 8; i++) {
+    wadahGaleri.innerHTML += `
+      <div class="item-galeri-admin">
+        <label style="margin-top:0;">Foto Galeri ${i + 1}</label>
+        <div class="baris-upload">
+          <img id="prev-galeri-${i}" class="preview-foto" src="${defaultGaleri[i]}" alt="Galeri ${i+1}">
+          <label class="btn-pilih-file">📷 Pilih
+            <input type="file" accept="image/*" hidden onchange="pilihGambarGaleri(this, ${i})">
+          </label>
+        </div>
+        <input type="text" id="galeri-${i}" value="${defaultGaleri[i]}" style="margin-top:6px;" oninput="updatePrevGaleri(${i})">
+      </div>
+    `;
+  }
+
+  function tampilNotif(pesan, warna = '#1b5e20') {
+    const el = document.getElementById('notif');
+    el.textContent = pesan;
+    el.style.background = warna;
+    el.style.display = 'block';
+    clearTimeout(window._tNotif);
+    window._tNotif = setTimeout(() => { el.style.display = 'none'; }, 3200);
+  }
+
+  function updatePrev(id) {
+    const val = document.getElementById(id).value;
+    const prev = document.getElementById('prev-' + id);
+    if (prev && val) prev.src = val;
+  }
+
+  function updatePrevGaleri(idx) {
+    const val = document.getElementById('galeri-' + idx).value;
+    const prev = document.getElementById('prev-galeri-' + idx);
+    if (prev && val) prev.src = val;
+  }
+
+  // Kompres gambar otomatis agar ringan disimpan di localStorage & config.json
+  function kompresGambar(file, callback) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxLebar = 900;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxLebar) {
+          h = Math.round((h * maxLebar) / w);
+          w = maxLebar;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function pilihGambar(input, targetId) {
+    const file = input.files[0];
+    if (!file) return;
+    tampilNotif('Memproses foto...', '#7a4f01');
+    kompresGambar(file, (dataUrl) => {
+      document.getElementById(targetId).value = dataUrl;
+      updatePrev(targetId);
+      tampilNotif('Foto berhasil dipilih! Klik Simpan ke Browser.');
+    });
+  }
+
+  function pilihGambarGaleri(input, idx) {
+    const file = input.files[0];
+    if (!file) return;
+    tampilNotif('Memproses foto galeri...', '#7a4f01');
+    kompresGambar(file, (dataUrl) => {
+      document.getElementById('galeri-' + idx).value = dataUrl;
+      updatePrevGaleri(idx);
+      tampilNotif('Foto galeri ' + (idx + 1) + ' berhasil diubah!');
+    });
+  }
+
+  function pilihAudio(input, targetId) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 3.5 * 1024 * 1024) {
+      alert('Ukuran file lagu maksimal 3.5 MB agar bisa langsung masuk ke config.json. Jika lebih besar, taruh file MP3 di folder undangan dan ketik nama filenya.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById(targetId).value = e.target.result;
+      tampilNotif('File lagu berhasil dipilih! Klik Simpan ke Browser.');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function kumpulkanData() {
+    const galeriArr = [];
+    for (let i = 0; i < 8; i++) {
+      galeriArr.push(document.getElementById('galeri-' + i).value);
+    }
+    return {
+      judulHalaman: document.getElementById('judulHalaman').value,
+      tanggalCountdown: document.getElementById('tanggalCountdown').value,
+      musik: document.getElementById('musik').value,
+      videoSlide2: document.getElementById('videoSlide2').value,
+      linkMaps: document.getElementById('linkMaps').value,
+      youtubeEmbedUrl: document.getElementById('youtubeEmbedUrl').value,
+      foto: {
+        fotoSlide1: document.getElementById('fotoSlide1').value,
+        bgSlide2: document.getElementById('bgSlide2').value,
+        bingkaiSlide2: document.getElementById('bingkaiSlide2').value,
+        fotoQuote: document.getElementById('fotoQuote').value,
+        bgMempelai: document.getElementById('bgMempelai').value,
+        fotoPria: document.getElementById('fotoPria').value,
+        fotoWanita: document.getElementById('fotoWanita').value,
+        fotoDenah: document.getElementById('fotoDenah').value,
+        fotoPenutup: document.getElementById('fotoPenutup').value,
+        galeri: galeriArr
+      },
+      teks: {
+        namaPasangan: document.getElementById('namaPasangan').value,
+        teksAtasBingkaiS2: document.getElementById('teksAtasBingkaiS2').value,
+        namaBingkaiS2: document.getElementById('namaBingkaiS2').value,
+        tanggalBingkaiS2: document.getElementById('tanggalBingkaiS2').value,
+        judulQuote: document.getElementById('judulQuote').value,
+        isiQuote: document.getElementById('isiQuote').value,
+        sumberQuote: document.getElementById('sumberQuote').value,
+        penjelasanMempelai: document.getElementById('penjelasanMempelai').value,
+        panggilanPria: document.getElementById('panggilanPria').value,
+        lengkapPria: document.getElementById('lengkapPria').value,
+        ortuPria: document.getElementById('ortuPria').value,
+        panggilanWanita: document.getElementById('panggilanWanita').value,
+        lengkapWanita: document.getElementById('lengkapWanita').value,
+        ortuWanita: document.getElementById('ortuWanita').value,
+        detailAkad: document.getElementById('detailAkad').value,
+        detailResepsi: document.getElementById('detailResepsi').value,
+        story1Judul: document.getElementById('story1Judul').value,
+        story1Isi: document.getElementById('story1Isi').value,
+        story2Judul: document.getElementById('story2Judul').value,
+        story2Isi: document.getElementById('story2Isi').value,
+        story3Judul: document.getElementById('story3Judul').value,
+        story3Isi: document.getElementById('story3Isi').value,
+        rekening1Bank: document.getElementById('rekening1Bank').value,
+        rekening1Nomor: document.getElementById('rekening1Nomor').value,
+        rekening1Nama: document.getElementById('rekening1Nama').value,
+        rekening2Bank: document.getElementById('rekening2Bank').value,
+        rekening2Nomor: document.getElementById('rekening2Nomor').value,
+        rekening2Nama: document.getElementById('rekening2Nama').value,
+        teksPenutup: document.getElementById('teksPenutup').value,
+        keluargaPenutup: document.getElementById('keluargaPenutup').value
+      }
+    };
+  }
+
+  function isiForm(cfg) {
+    if (!cfg) return;
+    const setVal = (id, v) => { if (document.getElementById(id) && v !== undefined) document.getElementById(id).value = v; };
+    setVal('judulHalaman', cfg.judulHalaman);
+    setVal('tanggalCountdown', cfg.tanggalCountdown);
+    setVal('musik', cfg.musik);
+    setVal('videoSlide2', cfg.videoSlide2);
+    setVal('linkMaps', cfg.linkMaps);
+    setVal('youtubeEmbedUrl', cfg.youtubeEmbedUrl);
+
+    if (cfg.foto) {
+      ['fotoSlide1','bgSlide2','bingkaiSlide2','fotoQuote','bgMempelai','fotoPria','fotoWanita','fotoDenah','fotoPenutup'].forEach(k => {
+        if (cfg.foto[k]) {
+          setVal(k, cfg.foto[k]);
+          updatePrev(k);
+        }
+      });
+      if (Array.isArray(cfg.foto.galeri)) {
+        cfg.foto.galeri.forEach((g, i) => {
+          setVal('galeri-' + i, g);
+          updatePrevGaleri(i);
+        });
+      }
+    }
+
+    if (cfg.teks) {
+      Object.keys(cfg.teks).forEach(k => setVal(k, cfg.teks[k]));
+    }
+  }
+
+  function simpanKeBrowser() {
+    try {
+      const data = kumpulkanData();
+      localStorage.setItem(KUNCI_STORAGE, JSON.stringify(data));
+      tampilNotif('✅ Berhasil disimpan! Klik Lihat Undangan untuk cek hasil.');
+    } catch (e) {
+      alert('Gagal menyimpan ke browser karena ukuran total foto terlalu besar. Gunakan tombol Download config.json lalu upload ke GitHub/hosting.');
+    }
+  }
+
+  function downloadConfig() {
+    const data = kumpulkanData();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'config.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    tampilNotif('⬇️ File config.json berhasil diunduh!');
+  }
+
+  function resetDefault() {
+    if (!confirm('Reset semua perubahan kembali ke pengaturan awal?')) return;
+    localStorage.removeItem(KUNCI_STORAGE);
+    location.reload();
+  }
+
+  // Muat data tersimpan saat halaman dibuka
+  (function muatAwal() {
+    const saved = localStorage.getItem(KUNCI_STORAGE);
+    if (saved) {
+      try { isiForm(JSON.parse(saved)); return; } catch (e) {}
+    }
+    fetch('config.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d) isiForm(d); })
+      .catch(() => {});
+  })();
+</script>
+</body>
+</html>
